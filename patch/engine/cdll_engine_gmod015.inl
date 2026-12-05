@@ -30,8 +30,8 @@ public:
 	virtual bool IsInGame(  );
 	virtual bool IsConnected(  );
 	virtual bool IsDrawingLoadingImage(  );
-	virtual void Con_NPrintf( int pos, PRINTF_FORMAT_STRING const char *fmt, ... a2 );
-	virtual void Con_NXPrintf( const struct con_nprint_s *info, PRINTF_FORMAT_STRING const char *fmt, ... a2 );
+	virtual void Con_NPrintf( int pos, PRINTF_FORMAT_STRING const char *fmt, ... );
+	virtual void Con_NXPrintf( const struct con_nprint_s *info, PRINTF_FORMAT_STRING const char *fmt, ... );
 	virtual int IsBoxVisible( const Vector& mins, const Vector& maxs );
 	virtual int IsBoxInViewCluster( const Vector& mins, const Vector& maxs );
 	virtual bool CullBox( const Vector& mins, const Vector& maxs );
@@ -168,7 +168,8 @@ Vector CEngineClientGMod015::GetLightForPoint( const Vector &pos, bool bClamp )
 
 IMaterial * CEngineClientGMod015::TraceLineMaterialAndLighting( const Vector &start, const Vector &end, Vector &diffuseLightColor, Vector& baseColor )
 {
-	return s_VEngineClient.TraceLineMaterialAndLighting(start, end, diffuseLightColor, baseColor);
+	// TODO(gmod): stub
+	return NULL;
 }
 
 const char * CEngineClientGMod015::ParseFile( const char *data, char *token, int maxlen )
@@ -301,14 +302,24 @@ bool CEngineClientGMod015::IsDrawingLoadingImage(  )
 	return s_VEngineClient.IsDrawingLoadingImage();
 }
 
-void CEngineClientGMod015::Con_NPrintf( int pos, PRINTF_FORMAT_STRING const char *fmt, ... a2 )
+void CEngineClientGMod015::Con_NPrintf( int pos, PRINTF_FORMAT_STRING const char *fmt, ... )
 {
-	s_VEngineClient.Con_NPrintf(pos, fmt, a2);
+	char buf[2048];
+	va_list ap;
+	va_start( ap, fmt );
+	V_vsnprintf( buf, sizeof( buf ), fmt, ap );
+	va_end( ap );
+	s_VEngineClient.Con_NPrintf( pos, "%s", buf );
 }
 
-void CEngineClientGMod015::Con_NXPrintf( const struct con_nprint_s *info, PRINTF_FORMAT_STRING const char *fmt, ... a2 )
+void CEngineClientGMod015::Con_NXPrintf( const struct con_nprint_s *info, PRINTF_FORMAT_STRING const char *fmt, ... )
 {
-	s_VEngineClient.Con_NXPrintf(info, fmt, a2);
+	char buf[2048];
+	va_list ap;
+	va_start( ap, fmt );
+	V_vsnprintf( buf, sizeof( buf ), fmt, ap );
+	va_end( ap );
+	s_VEngineClient.Con_NXPrintf( info, "%s", buf );
 }
 
 int CEngineClientGMod015::IsBoxVisible( const Vector& mins, const Vector& maxs )
@@ -423,7 +434,8 @@ int CEngineClientGMod015::GetLevelVersion(  )
 
 struct IVoiceTweak_s * CEngineClientGMod015::GetVoiceTweakAPI(  )
 {
-	return s_VEngineClient.GetVoiceTweakAPI();
+	// TODO(gmod): stub
+	return NULL;
 }
 
 void CEngineClientGMod015::EngineStats_BeginFrame(  )
@@ -793,7 +805,8 @@ CGamestatsData * CEngineClientGMod015::GetGamestatsData(  )
 
 void CEngineClientGMod015::GetMouseDelta( int &x, int &y, bool bIgnoreNextMouseDelta )
 {
-	s_VEngineClient.GetMouseDelta(x, y, bIgnoreNextMouseDelta);
+	// TODO(gmod): stub
+	
 }
 
 void CEngineClientGMod015::ServerCmdKeyValues( KeyValues *pKeyValues )
