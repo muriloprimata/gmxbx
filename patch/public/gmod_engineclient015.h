@@ -6,6 +6,7 @@ class IGet; class IClientEntity;
 abstract_class IVEngineClient015_GMod
 {
 public:
+	virtual int GetIntersectingSurfaces( const model_t *model, const Vector &vCenter, const float radius, const bool bOnlyVisibleSurfaces, SurfInfo *pInfos, const int nMaxInfos ) = 0;
 	virtual Vector GetLightForPoint( const Vector &pos, bool bClamp ) = 0;
 	virtual IMaterial * TraceLineMaterialAndLighting( const Vector &start, const Vector &end, Vector &diffuseLightColor, Vector& baseColor ) = 0;
 	virtual const char * ParseFile( const char *data, char *token, int maxlen ) = 0;
@@ -157,6 +158,7 @@ public:
 	virtual void SetPlayerVoiceVolume( unsigned long long unknown, float volume ) = 0;
 	virtual bool NET_IsHostLocal( const char* pHostName ) = 0;
 	virtual bool IsDedicatedServer(  ) = 0;
+	virtual uint GetProtocolVersion(  ) = 0;
 	virtual bool IsWindowedMode(  ) = 0;
 	virtual void FlashWindow(  ) = 0;
 	virtual int GetClientVersion(  ) const = 0;

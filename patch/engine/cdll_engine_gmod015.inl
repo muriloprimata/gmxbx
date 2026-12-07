@@ -2,6 +2,7 @@
 class CEngineClientGMod015 : public IVEngineClient015_GMod
 {
 public:
+	virtual int GetIntersectingSurfaces( const model_t *model, const Vector &vCenter, const float radius, const bool bOnlyVisibleSurfaces, SurfInfo *pInfos, const int nMaxInfos );
 	virtual Vector GetLightForPoint( const Vector &pos, bool bClamp );
 	virtual IMaterial * TraceLineMaterialAndLighting( const Vector &start, const Vector &end, Vector &diffuseLightColor, Vector& baseColor );
 	virtual const char * ParseFile( const char *data, char *token, int maxlen );
@@ -153,6 +154,7 @@ public:
 	virtual void SetPlayerVoiceVolume( unsigned long long unknown, float volume );
 	virtual bool NET_IsHostLocal( const char* pHostName );
 	virtual bool IsDedicatedServer(  );
+	virtual uint GetProtocolVersion(  );
 	virtual bool IsWindowedMode(  );
 	virtual void FlashWindow(  );
 	virtual int GetClientVersion(  ) const;
@@ -160,6 +162,12 @@ public:
 	virtual void DisconnectInternal(  );
 	virtual bool IsInCommentaryMode(  );
 };
+
+int CEngineClientGMod015::GetIntersectingSurfaces( const model_t *model, const Vector &vCenter, const float radius, const bool bOnlyVisibleSurfaces, SurfInfo *pInfos, const int nMaxInfos )
+{
+	// TODO(gmod): stub
+	return 0;
+}
 
 Vector CEngineClientGMod015::GetLightForPoint( const Vector &pos, bool bClamp )
 {
@@ -946,6 +954,11 @@ bool CEngineClientGMod015::IsDedicatedServer(  )
 {
 	// TODO(gmod): stub
 	return false;
+}
+
+uint CEngineClientGMod015::GetProtocolVersion(  )
+{
+	return s_VEngineClient.GetProtocolVersion();
 }
 
 bool CEngineClientGMod015::IsWindowedMode(  )
