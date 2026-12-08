@@ -103,14 +103,6 @@ public:
 	virtual void GetLightmapPageSize( int lightmap, int *width, int *height ) const = 0;
 	virtual void ResetMaterialLightmapPageInfo(  ) = 0;
 	virtual void ClearBuffers( bool bClearColor, bool bClearDepth, bool bClearStencil = false ) = 0;
-	virtual void ListUsedMaterials( void ) = 0;
-	virtual HXUIFONT OpenTrueTypeFont( const char *pFontname, int tall, int style ) = 0;
-	virtual void CloseTrueTypeFont( HXUIFONT hFont ) = 0;
-	virtual bool GetTrueTypeFontMetrics( HXUIFONT hFont, XUIFontMetrics *pFontMetrics, XUICharMetrics charMetrics[256] ) = 0;
-	virtual bool GetTrueTypeGlyphs( HXUIFONT hFont, int numChars, wchar_t *pWch, int *pOffsetX, int *pOffsetY, int *pWidth, int *pHeight, unsigned char *pRGBA, int *pRGBAOffset ) = 0;
-	virtual void PersistDisplay(  ) = 0;
-	virtual void * GetD3DDevice(  ) = 0;
-	virtual bool OwnGPUResources( bool bEnable ) = 0;
 	virtual IMatRenderContext * GetRenderContext(  ) = 0;
 	virtual bool SupportsShadowDepthTextures( void ) = 0;
 	virtual void BeginUpdateLightmaps( void ) = 0;
@@ -133,7 +125,6 @@ public:
 	virtual void ReloadFilesInList( IFileList *pFilesToReload ) = 0;
 	virtual bool AllowThreading( bool bAllow, int nServiceThread ) = 0;
 	virtual IMaterial * FindMaterialEx( char const* pMaterialName, const char *pTextureGroupName, int nContext, bool complain = true, const char *pComplainPrefix = NULL ) = 0;
-	virtual void DoStartupShaderPreloading( void ) = 0;
 	virtual void GMOD_FlushQueue( void ) = 0;
 	virtual bool GMOD_TextureExists( const char* pTextureName ) = 0;
 	virtual bool GMOD_IsMaterialMissing( const char* pMaterialName ) = 0;

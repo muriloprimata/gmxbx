@@ -93,22 +93,14 @@ public:
 	virtual ITexture * CreateNamedRenderTargetTextureEx2( const char *pRTName, int w, int h, RenderTargetSizeMode_t sizeMode, ImageFormat format, MaterialRenderTargetDepth_t depth, unsigned int textureFlags, unsigned int renderTargetFlags );
 	virtual void BeginLightmapAllocation(  );
 	virtual void EndLightmapAllocation(  );
-	virtual int AllocateLightmap( int width, int height, int offsetIntoLightmapPage[2] a2, IMaterial *pMaterial );
+	virtual int AllocateLightmap( int width, int height, int offsetIntoLightmapPage[2], IMaterial *pMaterial );
 	virtual int AllocateWhiteLightmap( IMaterial *pMaterial );
-	virtual void UpdateLightmap( int lightmapPageID, int lightmapSize[2] a1, int offsetIntoLightmapPage[2] a2, float *pFloatImage, float *pFloatImageBump1, float *pFloatImageBump2, float *pFloatImageBump3 );
+	virtual void UpdateLightmap( int lightmapPageID, int lightmapSize[2], int offsetIntoLightmapPage[2], float *pFloatImage, float *pFloatImageBump1, float *pFloatImageBump2, float *pFloatImageBump3 );
 	virtual int GetNumSortIDs(  );
 	virtual void GetSortInfo( MaterialSystem_SortInfo_t *sortInfoArray );
 	virtual void GetLightmapPageSize( int lightmap, int *width, int *height ) const;
 	virtual void ResetMaterialLightmapPageInfo(  );
 	virtual void ClearBuffers( bool bClearColor, bool bClearDepth, bool bClearStencil );
-	virtual void ListUsedMaterials(  );
-	virtual HXUIFONT OpenTrueTypeFont( const char *pFontname, int tall, int style );
-	virtual void CloseTrueTypeFont( HXUIFONT hFont );
-	virtual bool GetTrueTypeFontMetrics( HXUIFONT hFont, XUIFontMetrics *pFontMetrics, XUICharMetrics charMetrics[256] a2 );
-	virtual bool GetTrueTypeGlyphs( HXUIFONT hFont, int numChars, wchar_t *pWch, int *pOffsetX, int *pOffsetY, int *pWidth, int *pHeight, unsigned char *pRGBA, int *pRGBAOffset );
-	virtual void PersistDisplay(  );
-	virtual void * GetD3DDevice(  );
-	virtual bool OwnGPUResources( bool bEnable );
 	virtual IMatRenderContext * GetRenderContext(  );
 	virtual bool SupportsShadowDepthTextures(  );
 	virtual void BeginUpdateLightmaps(  );
@@ -123,7 +115,7 @@ public:
 	virtual ImageFormat GetNullTextureFormat(  );
 	virtual void AddTextureAlias( const char *pAlias, const char *pRealName );
 	virtual void RemoveTextureAlias( const char *pAlias );
-	virtual int AllocateDynamicLightmap( int lightmapSize[2] a0, int *pOutOffsetIntoPage, int frameID );
+	virtual int AllocateDynamicLightmap( int lightmapSize[2], int *pOutOffsetIntoPage, int frameID );
 	virtual void SetExcludedTextures( const char *pScriptName );
 	virtual void UpdateExcludedTextures(  );
 	virtual bool IsInFrame(  ) const;
@@ -131,7 +123,6 @@ public:
 	virtual void ReloadFilesInList( IFileList *pFilesToReload );
 	virtual bool AllowThreading( bool bAllow, int nServiceThread );
 	virtual IMaterial * FindMaterialEx( char const* pMaterialName, const char *pTextureGroupName, int nContext, bool complain, const char *pComplainPrefix );
-	virtual void DoStartupShaderPreloading(  );
 	virtual void GMOD_FlushQueue(  );
 	virtual bool GMOD_TextureExists( const char* pTextureName );
 	virtual bool GMOD_IsMaterialMissing( const char* pMaterialName );
@@ -592,9 +583,9 @@ void CMaterialSystemGMod080::EndLightmapAllocation(  )
 	R()->EndLightmapAllocation();
 }
 
-int CMaterialSystemGMod080::AllocateLightmap( int width, int height, int offsetIntoLightmapPage[2] a2, IMaterial *pMaterial )
+int CMaterialSystemGMod080::AllocateLightmap( int width, int height, int offsetIntoLightmapPage[2], IMaterial *pMaterial )
 {
-	return R()->AllocateLightmap(width, height, a2, pMaterial);
+	return R()->AllocateLightmap(width, height, offsetIntoLightmapPage, pMaterial);
 }
 
 int CMaterialSystemGMod080::AllocateWhiteLightmap( IMaterial *pMaterial )
@@ -602,9 +593,9 @@ int CMaterialSystemGMod080::AllocateWhiteLightmap( IMaterial *pMaterial )
 	return R()->AllocateWhiteLightmap(pMaterial);
 }
 
-void CMaterialSystemGMod080::UpdateLightmap( int lightmapPageID, int lightmapSize[2] a1, int offsetIntoLightmapPage[2] a2, float *pFloatImage, float *pFloatImageBump1, float *pFloatImageBump2, float *pFloatImageBump3 )
+void CMaterialSystemGMod080::UpdateLightmap( int lightmapPageID, int lightmapSize[2], int offsetIntoLightmapPage[2], float *pFloatImage, float *pFloatImageBump1, float *pFloatImageBump2, float *pFloatImageBump3 )
 {
-	R()->UpdateLightmap(lightmapPageID, a1, a2, pFloatImage, pFloatImageBump1, pFloatImageBump2, pFloatImageBump3);
+	R()->UpdateLightmap(lightmapPageID, lightmapSize, offsetIntoLightmapPage, pFloatImage, pFloatImageBump1, pFloatImageBump2, pFloatImageBump3);
 }
 
 int CMaterialSystemGMod080::GetNumSortIDs(  )
@@ -630,46 +621,6 @@ void CMaterialSystemGMod080::ResetMaterialLightmapPageInfo(  )
 void CMaterialSystemGMod080::ClearBuffers( bool bClearColor, bool bClearDepth, bool bClearStencil )
 {
 	R()->ClearBuffers(bClearColor, bClearDepth, bClearStencil);
-}
-
-void CMaterialSystemGMod080::ListUsedMaterials(  )
-{
-	R()->ListUsedMaterials();
-}
-
-HXUIFONT CMaterialSystemGMod080::OpenTrueTypeFont( const char *pFontname, int tall, int style )
-{
-	return R()->OpenTrueTypeFont(pFontname, tall, style);
-}
-
-void CMaterialSystemGMod080::CloseTrueTypeFont( HXUIFONT hFont )
-{
-	R()->CloseTrueTypeFont(hFont);
-}
-
-bool CMaterialSystemGMod080::GetTrueTypeFontMetrics( HXUIFONT hFont, XUIFontMetrics *pFontMetrics, XUICharMetrics charMetrics[256] a2 )
-{
-	return R()->GetTrueTypeFontMetrics(hFont, pFontMetrics, a2);
-}
-
-bool CMaterialSystemGMod080::GetTrueTypeGlyphs( HXUIFONT hFont, int numChars, wchar_t *pWch, int *pOffsetX, int *pOffsetY, int *pWidth, int *pHeight, unsigned char *pRGBA, int *pRGBAOffset )
-{
-	return R()->GetTrueTypeGlyphs(hFont, numChars, pWch, pOffsetX, pOffsetY, pWidth, pHeight, pRGBA, pRGBAOffset);
-}
-
-void CMaterialSystemGMod080::PersistDisplay(  )
-{
-	R()->PersistDisplay();
-}
-
-void * CMaterialSystemGMod080::GetD3DDevice(  )
-{
-	return R()->GetD3DDevice();
-}
-
-bool CMaterialSystemGMod080::OwnGPUResources( bool bEnable )
-{
-	return R()->OwnGPUResources(bEnable);
 }
 
 IMatRenderContext * CMaterialSystemGMod080::GetRenderContext(  )
@@ -742,9 +693,9 @@ void CMaterialSystemGMod080::RemoveTextureAlias( const char *pAlias )
 	R()->RemoveTextureAlias(pAlias);
 }
 
-int CMaterialSystemGMod080::AllocateDynamicLightmap( int lightmapSize[2] a0, int *pOutOffsetIntoPage, int frameID )
+int CMaterialSystemGMod080::AllocateDynamicLightmap( int lightmapSize[2], int *pOutOffsetIntoPage, int frameID )
 {
-	return R()->AllocateDynamicLightmap(a0, pOutOffsetIntoPage, frameID);
+	return R()->AllocateDynamicLightmap(lightmapSize, pOutOffsetIntoPage, frameID);
 }
 
 void CMaterialSystemGMod080::SetExcludedTextures( const char *pScriptName )
@@ -780,11 +731,6 @@ bool CMaterialSystemGMod080::AllowThreading( bool bAllow, int nServiceThread )
 IMaterial * CMaterialSystemGMod080::FindMaterialEx( char const* pMaterialName, const char *pTextureGroupName, int nContext, bool complain, const char *pComplainPrefix )
 {
 	return R()->FindMaterialEx(pMaterialName, pTextureGroupName, nContext, complain, pComplainPrefix);
-}
-
-void CMaterialSystemGMod080::DoStartupShaderPreloading(  )
-{
-	R()->DoStartupShaderPreloading();
 }
 
 void CMaterialSystemGMod080::GMOD_FlushQueue(  )

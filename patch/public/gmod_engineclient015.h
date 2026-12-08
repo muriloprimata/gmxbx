@@ -133,7 +133,6 @@ public:
 	virtual void ResetDemoInterpolation( void ) = 0;
 	virtual void SetGamestatsData( CGamestatsData *pGamestatsData ) = 0;
 	virtual CGamestatsData * GetGamestatsData(  ) = 0;
-	virtual void GetMouseDelta( int &x, int &y, bool bIgnoreNextMouseDelta = false ) = 0;
 	virtual void ServerCmdKeyValues( KeyValues *pKeyValues ) = 0;
 	virtual bool IsSkippingPlayback( void ) = 0;
 	virtual bool IsLoadingDemo( void ) = 0;

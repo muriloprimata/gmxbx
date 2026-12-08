@@ -129,7 +129,6 @@ public:
 	virtual void ResetDemoInterpolation(  );
 	virtual void SetGamestatsData( CGamestatsData *pGamestatsData );
 	virtual CGamestatsData * GetGamestatsData(  );
-	virtual void GetMouseDelta( int &x, int &y, bool bIgnoreNextMouseDelta );
 	virtual void ServerCmdKeyValues( KeyValues *pKeyValues );
 	virtual bool IsSkippingPlayback(  );
 	virtual bool IsLoadingDemo(  );
@@ -809,12 +808,6 @@ void CEngineClientGMod015::SetGamestatsData( CGamestatsData *pGamestatsData )
 CGamestatsData * CEngineClientGMod015::GetGamestatsData(  )
 {
 	return s_VEngineClient.GetGamestatsData();
-}
-
-void CEngineClientGMod015::GetMouseDelta( int &x, int &y, bool bIgnoreNextMouseDelta )
-{
-	// TODO(gmod): stub
-	
 }
 
 void CEngineClientGMod015::ServerCmdKeyValues( KeyValues *pKeyValues )
