@@ -583,6 +583,8 @@ EXPOSE_SINGLE_INTERFACE_GLOBALVAR( CEngineClient, IVEngineClient013, VENGINE_CLI
 // GMod: VEngineClient015 (layout proprio)
 #include "gmod_engineclient015.h"
 #include "cdll_engine_gmod015.inl"
+#include "gmod_ibaseclientdll.h"
+#include "cdll_engine_gmod_client.inl"
 
 
 //-----------------------------------------------------------------------------
@@ -1735,6 +1737,8 @@ bool ClientDLL_Load()
 		if ( g_ClientFactory )
 		{
 			g_ClientDLL = (IBaseClientDLL *)g_ClientFactory( CLIENT_DLL_INTERFACE_VERSION, NULL );
+			if ( g_ClientDLL && !Q_stricmp( COM_GetModDirectory(), "garrysmod" ) )
+				g_ClientDLL = GModWrapClientDLL( g_ClientDLL );
 			// this is to ensure the old format of the string table is used for clients version 13 and older.
 			// when the client version gets revved, there will need to be an else that sets this bool to true
 			g_bClientGameDLLGreaterThanV13 = false;
