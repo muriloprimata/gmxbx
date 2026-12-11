@@ -27,11 +27,12 @@ jobs:
           echo "#if 0" > engine/tier0/mem_helpers.cpp
           echo "#endif" >> engine/tier0/mem_helpers.cpp
           
-          # A MÁGICA AQUI: Troca o VirtualAlloc pelo VirtualAllocFromApp direto no código
           sed -i 's/VirtualAlloc(/VirtualAllocFromApp(/g' engine/tier0/memstd.cpp
-          sed -i 's/TerminateThread(\(.*\),\(.*\))/CloseHandle(\1)/g' engine/public/tier0/threadtools.inl
           
-          # Garante que o header do Windows com a função nova seja incluído
+          # Comenta a linha do TerminateThread
+          sed -i 's/TerminateThread(.*);/\/\/ TerminateThread removido (UWP);/g' engine/public/tier0/threadtools.inl
+          
+          # Headers
           sed -i '1i #include <memoryapi.h>\n#include <processthreadsapi.h>' engine/tier0/memstd.cpp
           sed -i '1i #include <processthreadsapi.h>' engine/public/tier0/threadtools.inl
           
