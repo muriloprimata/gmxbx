@@ -15,31 +15,29 @@ jobs:
         shell: bash
         run: cp -r patch/* engine/
         
-      - name: Prepara ambiente MSVC
-        uses: ilammy/msvc-dev-cmd@v1
-        with:
-          arch: x64
-          sdk: '10.0.22621.0'
-          
-      - name: Configure UWP
+      - name: Configure UWP (Força MSVC)
         working-directory: engine
         shell: cmd
         run: |
+          :: Chama o vcvars64.bat pra configurar o MSVC no ambiente
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          
           set CL=/DWINAPI_FAMILY=WINAPI_FAMILY_APP /D_UNICODE /DUNICODE
           set LINK=/APPCONTAINER
           
-          :: Roda o waf configure SEM o Tee-Object!
-          waf.bat configure -T release --prefix=out/
+          :: Força o waf a usar o MSVC em vez do gcc
+          waf.bat configure -T release --prefix=out/ --check-cxx-compiler=msvc --check-c-compiler=msvc
           if %ERRORLEVEL% neq 0 exit /b %ERRORLEVEL%
           
       - name: Build UWP
         working-directory: engine
         shell: cmd
         run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          
           set CL=/DWINAPI_FAMILY=WINAPI_FAMILY_APP /D_UNICODE /DUNICODE
           set LINK=/APPCONTAINER
           
-          :: Roda o waf install SEM o Tee-Object!
           waf.bat install
           if %ERRORLEVEL% neq 0 exit /b %ERRORLEVEL%
           
