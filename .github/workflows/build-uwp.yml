@@ -18,13 +18,17 @@ jobs:
       - name: Neutraliza arquivos problematicos (Xablau)
         shell: bash
         run: |
-          # Lista de arquivos para neutralizar
+          # Tier0 (já resolvido)
           for f in vcrmode.cpp win32consoleio.cpp assert_dialog.cpp mem_helpers.cpp PMELib.cpp minidump.cpp stacktools.cpp; do
             echo "#if 0" > engine/tier0/$f
             echo "#endif" >> engine/tier0/$f
           done
           
-          # Trocas e includes
+          # Tier1 (rede - single player nao precisa)
+          echo "#if 0" > engine/tier1/NetAdr.cpp
+          echo "#endif" >> engine/tier1/NetAdr.cpp
+          
+          # Trocas do tier0
           sed -i 's/VirtualAlloc(/VirtualAllocFromApp(/g' engine/tier0/memstd.cpp
           sed -i 's/TerminateThread([^)]*)/0/g' engine/public/tier0/threadtools.inl
           sed -i '1i #ifndef _AMD64_\n#define _AMD64_\n#endif' engine/public/tier0/threadtools.inl
