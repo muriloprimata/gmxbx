@@ -18,21 +18,18 @@ jobs:
       - name: Neutraliza arquivos problematicos (Xablau)
         shell: bash
         run: |
-          # Console
           echo "#if 0" > engine/tier0/vcrmode.cpp
           echo "#endif" >> engine/tier0/vcrmode.cpp
           echo "#if 0" > engine/tier0/win32consoleio.cpp
           echo "#endif" >> engine/tier0/win32consoleio.cpp
-          # Assert Dialog
           echo "#if 0" > engine/tier0/assert_dialog.cpp
           echo "#endif" >> engine/tier0/assert_dialog.cpp
-          # Mem Helpers
           echo "#if 0" > engine/tier0/mem_helpers.cpp
           echo "#endif" >> engine/tier0/mem_helpers.cpp
           
-          # Adapta funcoes de memoria e thread do Windows pro UWP
-          sed -i 's/VirtualAlloc/VirtualAllocFromApp/g' engine/tier0/memstd.cpp
-          sed -i 's/TerminateThread(\(.*\))/CloseHandle(\1)/g' engine/public/tier0/threadtools.inl
+          # Força a inclusão do header de correções no memstd.cpp e threadtools.inl
+          sed -i '1i #include "tier0/uwp_fixes.h"' engine/tier0/memstd.cpp
+          sed -i '1i #include "tier0/uwp_fixes.h"' engine/public/tier0/threadtools.inl
           
       - name: Configure (Sem flags UWP)
         working-directory: engine
