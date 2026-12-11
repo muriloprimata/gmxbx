@@ -25,6 +25,10 @@ jobs:
           echo "#if 0" > engine/tier0/assert_dialog.cpp
           echo "#endif" >> engine/tier0/assert_dialog.cpp
           echo "#if 0" > engine/tier0/mem_helpers.cpp
+echo "#endif" >> engine/tier0/mem_helpers.cpp
+
+echo "#if 0" > engine/tier0/stacktools.cpp
+echo "#endif" >> engine/tier0/stacktools.cpp
           echo "#endif" >> engine/tier0/mem_helpers.cpp
           
           # NOVOS ALVOS: PMELib e minidump (nao precisamos de minidump no Xbox)
