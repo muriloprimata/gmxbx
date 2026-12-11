@@ -15,6 +15,16 @@ jobs:
         shell: bash
         run: cp -r patch/* engine/
         
+      - name: Neutraliza arquivos de console (Xablau)
+        shell: bash
+        run: |
+          # Em vez de deletar, a gente esvazia o conteúdo deles
+          echo "#if 0" > engine/tier0/vcrmode.cpp
+          echo "#endif" >> engine/tier0/vcrmode.cpp
+          
+          echo "#if 0" > engine/tier0/win32consoleio.cpp
+          echo "#endif" >> engine/tier0/win32consoleio.cpp
+          
       - name: Configure (Sem flags UWP)
         working-directory: engine
         shell: cmd
@@ -29,8 +39,6 @@ jobs:
         run: |
           call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
           
-          :: DEFINE A VARIÁVEL UWP AQUI!
-          set UWP=1
           set CL=/DWINAPI_FAMILY=WINAPI_FAMILY_APP
           set LINK=/APPCONTAINER
           
