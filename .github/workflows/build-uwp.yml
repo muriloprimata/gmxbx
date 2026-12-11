@@ -1,0 +1,43 @@
+name: build-uwp
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Baixa a engine do nillerusr
+        shell: bash
+        run: |
+          git clone --depth 1 --recurse-submodules --shallow-submodules https://github.com/nillerusr/source-engine engine
+          
+      - name: Aplica o patch GMod
+        shell: bash
+        run: cp -r patch/* engine/
+        
+      - name: Configure UWP
+        working-directory: engine
+        run: |
+          # Força o waf a usar o modo UWP
+          ./waf.bat configure -T release --prefix=out/ --msvc_targets=x64 --winapi_family=2 2>&1 | Tee-Object ../configure.log
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          
+      - name: Build UWP
+        working-directory: engine
+        run: |
+          # Compila
+          ./waf.bat install 2>&1 | Tee-Object ../build.log
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          
+      - name: Logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs-uwp
+          path: "*.log"
+          
+      - name: Binarios UWP
+        uses: actions/upload-artifact@v4
+        with:
+          name: engine-uwp
+          path: engine/out/
