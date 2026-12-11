@@ -18,28 +18,15 @@ jobs:
       - name: Neutraliza arquivos problematicos (Xablau)
         shell: bash
         run: |
-          echo "#if 0" > engine/tier0/vcrmode.cpp
-          echo "#endif" >> engine/tier0/vcrmode.cpp
-          echo "#if 0" > engine/tier0/win32consoleio.cpp
-          echo "#endif" >> engine/tier0/win32consoleio.cpp
-          echo "#if 0" > engine/tier0/assert_dialog.cpp
-          echo "#endif" >> engine/tier0/assert_dialog.cpp
-          echo "#if 0" > engine/tier0/mem_helpers.cpp
-echo "#endif" >> engine/tier0/mem_helpers.cpp
-
-echo "#if 0" > engine/tier0/stacktools.cpp
-echo "#endif" >> engine/tier0/stacktools.cpp
-          echo "#endif" >> engine/tier0/mem_helpers.cpp
+          # Lista de arquivos para neutralizar
+          for f in vcrmode.cpp win32consoleio.cpp assert_dialog.cpp mem_helpers.cpp PMELib.cpp minidump.cpp stacktools.cpp; do
+            echo "#if 0" > engine/tier0/$f
+            echo "#endif" >> engine/tier0/$f
+          done
           
-          # NOVOS ALVOS: PMELib e minidump (nao precisamos de minidump no Xbox)
-          echo "#if 0" > engine/tier0/PMELib.cpp
-          echo "#endif" >> engine/tier0/PMELib.cpp
-          echo "#if 0" > engine/tier0/minidump.cpp
-          echo "#endif" >> engine/tier0/minidump.cpp
-          
+          # Trocas e includes
           sed -i 's/VirtualAlloc(/VirtualAllocFromApp(/g' engine/tier0/memstd.cpp
           sed -i 's/TerminateThread([^)]*)/0/g' engine/public/tier0/threadtools.inl
-          
           sed -i '1i #ifndef _AMD64_\n#define _AMD64_\n#endif' engine/public/tier0/threadtools.inl
           sed -i '1i #include <memoryapi.h>\n#include <processthreadsapi.h>' engine/tier0/memstd.cpp
           
