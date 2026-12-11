@@ -1,3 +1,7 @@
+#include "cdll_int.h"
+#include "GarrysMod/IGet.h"
+#include "gmod_ibaseclientdll.h"
+
 // GENERATED: IGet (engine -> DLLs do GMod) + adaptador inverso do IBaseClientDLL
 static CreateInterfaceFn s_GModAppFactory = NULL;
 
