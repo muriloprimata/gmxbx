@@ -27,9 +27,13 @@ jobs:
           echo "#if 0" > engine/tier0/mem_helpers.cpp
           echo "#endif" >> engine/tier0/mem_helpers.cpp
           
-          # Força a inclusão do header de correções no memstd.cpp e threadtools.inl
-          sed -i '1i #include "tier0/uwp_fixes.h"' engine/tier0/memstd.cpp
-          sed -i '1i #include "tier0/uwp_fixes.h"' engine/public/tier0/threadtools.inl
+          # A MÁGICA AQUI: Troca o VirtualAlloc pelo VirtualAllocFromApp direto no código
+          sed -i 's/VirtualAlloc(/VirtualAllocFromApp(/g' engine/tier0/memstd.cpp
+          sed -i 's/TerminateThread(\(.*\),\(.*\))/CloseHandle(\1)/g' engine/public/tier0/threadtools.inl
+          
+          # Garante que o header do Windows com a função nova seja incluído
+          sed -i '1i #include <memoryapi.h>\n#include <processthreadsapi.h>' engine/tier0/memstd.cpp
+          sed -i '1i #include <processthreadsapi.h>' engine/public/tier0/threadtools.inl
           
       - name: Configure (Sem flags UWP)
         working-directory: engine
