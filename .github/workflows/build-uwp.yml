@@ -27,15 +27,16 @@ jobs:
           echo "#if 0" > engine/tier0/mem_helpers.cpp
           echo "#endif" >> engine/tier0/mem_helpers.cpp
           
-          sed -i 's/VirtualAlloc(/VirtualAllocFromApp(/g' engine/tier0/memstd.cpp
+          # NOVOS ALVOS: PMELib e minidump (nao precisamos de minidump no Xbox)
+          echo "#if 0" > engine/tier0/PMELib.cpp
+          echo "#endif" >> engine/tier0/PMELib.cpp
+          echo "#if 0" > engine/tier0/minidump.cpp
+          echo "#endif" >> engine/tier0/minidump.cpp
           
-          # MÁGICA AQUI: Substitui o TerminateThread por uma chamada vazia (0)
+          sed -i 's/VirtualAlloc(/VirtualAllocFromApp(/g' engine/tier0/memstd.cpp
           sed -i 's/TerminateThread([^)]*)/0/g' engine/public/tier0/threadtools.inl
           
-          # Tira o include problemático de arquitetura do winnt.h e força o _AMD64_
           sed -i '1i #ifndef _AMD64_\n#define _AMD64_\n#endif' engine/public/tier0/threadtools.inl
-          
-          # Headers
           sed -i '1i #include <memoryapi.h>\n#include <processthreadsapi.h>' engine/tier0/memstd.cpp
           
       - name: Configure (Sem flags UWP)
