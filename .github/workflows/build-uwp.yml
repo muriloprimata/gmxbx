@@ -15,15 +15,22 @@ jobs:
         shell: bash
         run: cp -r patch/* engine/
         
-      - name: Neutraliza arquivos de console (Xablau)
+      - name: Neutraliza arquivos problematicos (Xablau)
         shell: bash
         run: |
-          # Em vez de deletar, a gente esvazia o conteúdo deles
+          # Console (já resolvido)
           echo "#if 0" > engine/tier0/vcrmode.cpp
           echo "#endif" >> engine/tier0/vcrmode.cpp
-          
           echo "#if 0" > engine/tier0/win32consoleio.cpp
           echo "#endif" >> engine/tier0/win32consoleio.cpp
+          
+          # Assert Dialog (janelinha de erro do Windows)
+          echo "#if 0" > engine/tier0/assert_dialog.cpp
+          echo "#endif" >> engine/tier0/assert_dialog.cpp
+          
+          # Mem Helpers (usa _heapwalk, que nao existe no UWP)
+          echo "#if 0" > engine/tier0/mem_helpers.cpp
+          echo "#endif" >> engine/tier0/mem_helpers.cpp
           
       - name: Configure (Sem flags UWP)
         working-directory: engine
