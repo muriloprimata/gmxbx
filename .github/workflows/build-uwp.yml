@@ -17,17 +17,25 @@ jobs:
         
       - name: Configure UWP
         working-directory: engine
+        shell: cmd
         run: |
-          # Força o waf a usar o modo UWP
-          ./waf.bat configure -T release --prefix=out/ --msvc_targets=x64 --winapi_family=2 2>&1 | Tee-Object ../configure.log
-          if ($LASTEXITCODE -ne 0) { exit 1 }
+          :: Injeta as flags UWP no MSVC (sem passar pro waf)
+          set CL=/DWINAPI_FAMILY=WINAPI_FAMILY_APP /D_UNICODE /DUNICODE
+          set LINK=/APPCONTAINER
+          
+          :: Roda o waf configure (sem a flag problemática)
+          waf.bat configure -T release --prefix=out/ 2>&1 | Tee-Object ../configure.log
+          if %ERRORLEVEL% neq 0 exit /b %ERRORLEVEL%
           
       - name: Build UWP
         working-directory: engine
+        shell: cmd
         run: |
-          # Compila
-          ./waf.bat install 2>&1 | Tee-Object ../build.log
-          if ($LASTEXITCODE -ne 0) { exit 1 }
+          set CL=/DWINAPI_FAMILY=WINAPI_FAMILY_APP /D_UNICODE /DUNICODE
+          set LINK=/APPCONTAINER
+          
+          waf.bat install 2>&1 | Tee-Object ../build.log
+          if %ERRORLEVEL% neq 0 exit /b %ERRORLEVEL%
           
       - name: Logs
         if: always()
@@ -35,9 +43,3 @@ jobs:
         with:
           name: logs-uwp
           path: "*.log"
-          
-      - name: Binarios UWP
-        uses: actions/upload-artifact@v4
-        with:
-          name: engine-uwp
-          path: engine/out/
