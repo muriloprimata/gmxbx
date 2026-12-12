@@ -38,8 +38,8 @@ jobs:
           echo "#if 0" > engine/tier2/vconfig.cpp
           echo "#endif" >> engine/tier2/vconfig.cpp
 
-          # VTF (compressor de textura - usa DirectX 9)
-          for f in engine/vtf/*.cpp; do
+          # VTF e BITMAP (compressor de textura - usa DirectX 9)
+          for f in engine/vtf/*.cpp engine/bitmap/*.cpp; do
             echo "#if 0" > "$f"
             echo "#endif" >> "$f"
           done
