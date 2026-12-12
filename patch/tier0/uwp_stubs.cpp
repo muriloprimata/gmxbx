@@ -151,8 +151,15 @@ class IQueuedPacketSender;
 IQueuedPacketSender *g_pQueuedPackedSender = nullptr;
 
 // --- STUBS DE REDE (para o linker) ---
-#include "netadr.h"
 bool NET_IsMultiplayer() { return false; }
+struct netadr_s {};
+class INetChannel;
+class INetChannelHandler;
+class CRConClient;
+class IServerGameDLL;
+class IServerGameClients;
+class IServerGameTags;
+class bf_write;
 bool NET_IsDedicated() { return false; }
 double net_time = 0.0;
 int build_number() { return 0; }
