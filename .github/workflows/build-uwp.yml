@@ -57,6 +57,8 @@ jobs:
           echo "#if 0" > engine/engine/cl_check_process.cpp
           echo "#endif" >> engine/engine/cl_check_process.cpp
           echo "#if 0" > engine/public/editor_sendcommand.cpp
+          echo "#if 0" > engine/engine/socketcreator.cpp
+          echo "#endif" >> engine/engine/socketcreator.cpp
           echo "#endif" >> engine/public/editor_sendcommand.cpp
           echo "#if 0" > engine/appframework/sdlmgr.cpp
           echo "#endif" >> engine/appframework/sdlmgr.cpp
