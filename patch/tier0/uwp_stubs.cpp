@@ -2,33 +2,54 @@
 #include "tier0/platform.h"
 #include "tier0/threadtools.h"
 
-// Stubs para as funções que a gente neutralizou
-// As assinaturas foram corrigidas para bater com os headers originais
+// Classes e funcoes de stack trace
+class CCallStackStorage {
+public:
+    CCallStackStorage(int (*)(void**, int, int), unsigned int) {}
+};
 
-// assert_dialog.cpp (não tem extern "C")
-void DoNewAssertDialog() {}
+class CStackTop_ReferenceParentStack {
+public:
+    CStackTop_ReferenceParentStack(void* const*, int) {}
+};
 
-// minidump.cpp
+// Funcoes de stack trace
+void GetCallStack() {}
+
+// Funcoes de minidump
 void WriteMiniDump() {}
 void MinidumpUserStreamInfoAppend() {}
+void CatchAndWriteMiniDumpForVoidPtrFn() {}
 
-// PMELib.cpp
+// Variaveis globais
+bool g_bInitMemory = false;
+void* g_pVCR = nullptr;
+
+// Funcoes de memoria
+unsigned __int64 CalcHeapUsed() { return 0; }
+void DoApplyMemoryInitializations(void*, int) {}
+
+// PME (Performance Monitoring Events)
 namespace PME {
+    class PME {
+    public:
+        static PME* Instance() { static PME p; return &p; }
+        long ReadMSR(unsigned int, __int64*) { return 0; }
+        long WriteMSR(unsigned int, unsigned __int64 const&) { return 0; }
+    };
     void Init() {}
     void Validate() {}
 }
+unsigned short const (*cccr_escr_map)[8] = nullptr;
 
-// stacktools.cpp
-void GetCallStack_Fast() {}
+// Assert
+void DoNewAssertDialog() {}
+bool ShouldUseNewAssertDialog() { return false; }
 
-// vcrmode.cpp (retorna bool, não void!)
+// Console
 bool SetupWin32ConsoleIO() { return true; }
 
-// mem_helpers.cpp
-int CalcHeapUsed() { return 0; }
-
-// O problema do VirtualAllocFromApp (o linker não achou a lib)
-// A gente força a definição dele aqui pra enganar o linker
+// O problema do VirtualAllocFromApp
 extern "C" void* VirtualAllocFromApp(void* lpAddress, size_t dwSize, unsigned long flAllocationType, unsigned long flProtect) {
-    return nullptr; // Stub seguro
+    return nullptr;
 }
