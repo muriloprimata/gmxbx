@@ -3,16 +3,12 @@
 #include "tier0/platform.h"
 #include "tier0/threadtools.h"
 
-// Classes de stack trace (definidas exatamente como o linker pediu)
-class CCallStackStorage {
-public:
-    CCallStackStorage(int (*)(void**, int, int), unsigned int) {}
-};
+// As classes já estão definidas nos headers.
+// A gente só precisa implementar os construtores e métodos que o linker pediu.
 
-class CStackTop_ReferenceParentStack {
-public:
-    CStackTop_ReferenceParentStack(void* const*, int) {}
-};
+// Implementação dos construtores (fora da classe)
+CCallStackStorage::CCallStackStorage(int (*)(void**, int, int), unsigned int) {}
+CStackTop_ReferenceParentStack::CStackTop_ReferenceParentStack(void* const*, int) {}
 
 // Funcoes de stack trace
 void GetCallStack() {}
@@ -27,13 +23,12 @@ unsigned __int64 CalcHeapUsed() { return 0; }
 void DoApplyMemoryInitializations(void*, int) {}
 
 // PME (Performance Monitoring Events)
+// A classe PME já existe no header (pme.h). So implementamos os metodos estaticos.
+// (Se der erro de novo, a gente tira e usa o macro #if 0)
 namespace PME {
-    class PME {
-    public:
-        static PME* Instance() { static PME p; return &p; }
-        long ReadMSR(unsigned int, __int64*) { return 0; }
-        long WriteMSR(unsigned int, unsigned __int64 const&) { return 0; }
-    };
+    long PME::ReadMSR(unsigned int, __int64*) { return 0; }
+    long PME::WriteMSR(unsigned int, unsigned __int64 const&) { return 0; }
+    PME* PME::Instance() { static PME p; return &p; }
 }
 
 // Variaveis globais
