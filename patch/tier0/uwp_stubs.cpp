@@ -1,8 +1,9 @@
+// Stubs gerados a partir da lista de unresolved externals do linker
 #include "tier0/dbg.h"
 #include "tier0/platform.h"
 #include "tier0/threadtools.h"
 
-// Classes e funcoes de stack trace
+// Classes de stack trace (definidas exatamente como o linker pediu)
 class CCallStackStorage {
 public:
     CCallStackStorage(int (*)(void**, int, int), unsigned int) {}
@@ -16,16 +17,12 @@ public:
 // Funcoes de stack trace
 void GetCallStack() {}
 
-// Funcoes de minidump
+// Minidump
 void WriteMiniDump() {}
 void MinidumpUserStreamInfoAppend() {}
 void CatchAndWriteMiniDumpForVoidPtrFn() {}
 
-// Variaveis globais
-bool g_bInitMemory = false;
-void* g_pVCR = nullptr;
-
-// Funcoes de memoria
+// Memoria
 unsigned __int64 CalcHeapUsed() { return 0; }
 void DoApplyMemoryInitializations(void*, int) {}
 
@@ -37,9 +34,11 @@ namespace PME {
         long ReadMSR(unsigned int, __int64*) { return 0; }
         long WriteMSR(unsigned int, unsigned __int64 const&) { return 0; }
     };
-    void Init() {}
-    void Validate() {}
 }
+
+// Variaveis globais
+bool g_bInitMemory = false;
+void* g_pVCR = nullptr;
 unsigned short const (*cccr_escr_map)[8] = nullptr;
 
 // Assert
@@ -49,7 +48,7 @@ bool ShouldUseNewAssertDialog() { return false; }
 // Console
 bool SetupWin32ConsoleIO() { return true; }
 
-// O problema do VirtualAllocFromApp
+// VirtualAllocFromApp
 extern "C" void* VirtualAllocFromApp(void* lpAddress, size_t dwSize, unsigned long flAllocationType, unsigned long flProtect) {
     return nullptr;
 }
