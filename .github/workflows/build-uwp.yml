@@ -68,6 +68,12 @@ jobs:
           echo "#if 0" > engine/engine/cl_rcon.cpp
           echo "#endif" >> engine/engine/cl_rcon.cpp
 
+          # NÃO NEUTRALIZA O ÁUDIO! Vamos usar o SDL!
+          # O waf do nillerusr tem a flag USE_SDL pra trocar o áudio e a janela
+          # A gente só precisa garantir que o snd_dev_wave não seja compilado
+          echo "#if 0" > engine/engine/audio/snd_dev_wave.cpp
+          echo "#endif" >> engine/engine/audio/snd_dev_wave.cpp
+
           # --- ADAPTAÇÃO DO VPKLIB ---
           cat > engine/vpklib/uwp_filesystem.h << 'HEADER_EOF'
           #ifndef UWP_FILESYSTEM_H
@@ -88,15 +94,14 @@ jobs:
           sed -i '1i #include "uwp_filesystem.h"' engine/vpklib/packedstore.cpp
 
           # --- CORREÇÃO DOS ADAPTADORES DO GMOD (engine) ---
-          # Remove includes quebrados
           sed -i '/#include "GarrysMod\/IMenuSystem.h"/d' engine/engine/cdll_engine_gmod_client.inl
           sed -i '/#include "GarrysMod\/IGMHTML.h"/d' engine/engine/cdll_engine_gmod_client.inl
           
-          # Adiciona declarações de todos os tipos que faltam (forward declarations)
-          sed -i '1i class IGMODDataTable;\nclass IServerAddons;\nclass IHTML;\nclass IIntroScreen;\nclass IMotionSensor;' engine/engine/cdll_engine_gmod015.inl
-          sed -i '1i #include "GarrysMod/IGet.h"\nclass IGMODDataTable;\nclass IServerAddons;\nclass IHTML;\nclass IIntroScreen;\nclass IMotionSensor;' engine/engine/cdll_engine_gmod_client.inl
-          sed -i '1i #include "GarrysMod/IGet.h"\nclass IGMODDataTable;' engine/public/gmod_engineclient015.h
+          sed -i '1i #include "GarrysMod/IGet.h"\nclass IGMODDataTable;\nclass IServerAddons;\nclass IHTML;\nclass IIntroScreen;\nclass IMotionSensor;\nclass IMenuSystem;' engine/engine/cdll_engine_gmod_client.inl
+          sed -i '1i class IGMODDataTable;\nclass IServerAddons;\nclass IHTML;\nclass IIntroScreen;\nclass IMotionSensor;\nclass IMenuSystem;' engine/engine/cdll_engine_gmod015.inl
+          sed -i '1i #include "GarrysMod/IGet.h"\nclass IGMODDataTable;\nclass IMenuSystem;' engine/public/gmod_engineclient015.h
           sed -i '1i #include "GarrysMod/CGMODVariant.h"' engine/engine/cdll_engine_gmod015.inl
+          sed -i '1i #include "GarrysMod/IGet.h"' engine/public/gmod_ibaseclientdll.h
 
           # Correções Tier0
           sed -i 's/VirtualAlloc(/VirtualAllocFromApp(/g' engine/tier0/memstd.cpp
@@ -108,6 +113,7 @@ jobs:
           sed -i 's/GetDateFormatW( LOCALE_USER_DEFAULT, DATE_LONGDATE, &st, NULL, rgwch, MAX_PATH )/GetDateFormatEx( LOCALE_NAME_USER_DEFAULT, DATE_LONGDATE, \&st, NULL, rgwch, MAX_PATH, NULL )/' engine/tier1/strtools.cpp
           sed -i 's/GetTimeFormatW( LOCALE_USER_DEFAULT, TIME_NOSECONDS, &st, NULL, rgwch, MAX_PATH )/GetTimeFormatEx( LOCALE_NAME_USER_DEFAULT, TIME_NOSECONDS, \&st, NULL, rgwch, MAX_PATH )/' engine/tier1/strtools.cpp
           sed -i 's/RPC_S_OK/0/g' engine/tier1/uniqueid.cpp
+          
           # engine: FlashWindowEx nao existe em UWP
           sed -i '/^void CEngineClient::FlashWindow()/,/^}/ s/#ifndef USE_SDL/#if 0/' engine/engine/cdll_engine_int.cpp
 
@@ -124,12 +130,13 @@ jobs:
           cp -r SDL2/SDL2-2.30.9/include/* engine/lib/public/SDL2/
           cp SDL2/SDL2-2.30.9/lib/x64/*.lib engine/lib/public/
 
-      - name: Configure (Sem flags UWP)
+      - name: Configure (Com SDL ativado!)
         working-directory: engine
         shell: cmd
         run: |
           call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
-          waf.bat configure -T release --prefix=out/ --check-cxx-compiler=msvc --check-c-compiler=msvc
+          :: A MÁGICA ACONTECE AQUI: Ativa o SDL!
+          waf.bat configure -T release --prefix=out/ --check-cxx-compiler=msvc --check-c-compiler=msvc --enable-sdl
           if %ERRORLEVEL% neq 0 exit /b %ERRORLEVEL%
 
       - name: Build UWP (Com flags UWP)
