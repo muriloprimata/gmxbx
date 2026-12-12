@@ -33,10 +33,10 @@ jobs:
           echo "#endif" >> engine/tier1/NetAdr.cpp
           
           # Tier2
-          echo "#if 0" > engine/tier2/vconfig.cpp
-echo "#endif" >> engine/tier2/vconfig.cpp
-echo "#if 0" > engine/tier2/p4helpers.cpp
+          echo "#if 0" > engine/tier2/p4helpers.cpp
           echo "#endif" >> engine/tier2/p4helpers.cpp
+          echo "#if 0" > engine/tier2/vconfig.cpp
+          echo "#endif" >> engine/tier2/vconfig.cpp
           
           # Correções Tier0
           sed -i 's/VirtualAlloc(/VirtualAllocFromApp(/g' engine/tier0/memstd.cpp
