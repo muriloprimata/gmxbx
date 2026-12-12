@@ -57,25 +57,26 @@ jobs:
           echo "#if 0" > engine/engine/cl_check_process.cpp
           echo "#endif" >> engine/engine/cl_check_process.cpp
           echo "#if 0" > engine/public/editor_sendcommand.cpp
+          echo "#endif" >> engine/public/editor_sendcommand.cpp
+          echo "#if 0" > engine/appframework/sdlmgr.cpp
+          echo "#endif" >> engine/appframework/sdlmgr.cpp
           echo "#if 0" > engine/engine/socketcreator.cpp
+          echo "#endif" >> engine/engine/socketcreator.cpp
           echo "#if 0" > engine/engine/sys_dll.cpp
           echo "#endif" >> engine/engine/sys_dll.cpp
           echo "#if 0" > engine/engine/sys_dll2.cpp
           echo "#endif" >> engine/engine/sys_dll2.cpp
           echo "#if 0" > engine/public/blockingudpsocket.cpp
-          echo "#if 0" > engine/engine/net_ws.cpp
-          echo "#if 0" > engine/engine/net_ws_queued_packet_sender.cpp
-          echo "#if 0" > engine/engine/net_ws_queued_packet_sender.h
-          sed -i '1i class IQueuedPacketSender;\nextern IQueuedPacketSender *g_pQueuedPackedSender;' engine/engine/net_chan.cpp
-          echo "#endif" >> engine/engine/net_ws_queued_packet_sender.h
-          echo "#endif" >> engine/engine/net_ws_queued_packet_sender.cpp
-          echo "#endif" >> engine/engine/net_ws.cpp
-          sed -i '1i #include <cstdio>\n#include <cstdarg>\nstatic inline int uwp_wsprintf(char* buf, const char* fmt, ...) { va_list ap; va_start(ap, fmt); int r = vsnprintf(buf, 1024, fmt, ap); va_end(ap); return r; }\n#define wsprintf uwp_wsprintf' engine/public/registry.cpp
           echo "#endif" >> engine/public/blockingudpsocket.cpp
-          echo "#endif" >> engine/engine/socketcreator.cpp
-          echo "#endif" >> engine/public/editor_sendcommand.cpp
-          echo "#if 0" > engine/appframework/sdlmgr.cpp
-          echo "#endif" >> engine/appframework/sdlmgr.cpp
+          echo "#if 0" > engine/engine/net_ws.cpp
+          echo "#endif" >> engine/engine/net_ws.cpp
+          echo "#if 0" > engine/engine/net_ws_queued_packet_sender.cpp
+          echo "#endif" >> engine/engine/net_ws_queued_packet_sender.cpp
+          echo "#if 0" > engine/engine/net_ws_queued_packet_sender.h
+          echo "#endif" >> engine/engine/net_ws_queued_packet_sender.h
+
+          # CORREÇÃO: Define a classe IQueuedPacketSender no net_chan.cpp
+          sed -i '1i class IQueuedPacketSender { public: virtual ~IQueuedPacketSender() {} virtual void QueuePacket(const void*, int, const void*, int) {} };\nextern IQueuedPacketSender *g_pQueuedPackedSender;' engine/engine/net_chan.cpp
 
           # DirectX 9 headers
           find engine -name "d3dx9shape.h" -exec sh -c 'echo "#if 0" > "$1"; echo "#endif" >> "$1"' _ {} \;
@@ -97,7 +98,7 @@ jobs:
           }
           #endif
           HEADER_EOF
-          sed -i '1i #include "../vpklib/uwp_filesystem.h"' engine/vpklib/packedstore.cpp
+          sed -i '1i #include "uwp_filesystem.h"' engine/vpklib/packedstore.cpp
           sed -i '1i #include "../vpklib/uwp_filesystem.h"' engine/public/XUnzip.cpp
           sed -i '1i #include "../vpklib/uwp_filesystem.h"' engine/public/XZip.cpp
           sed -i 's/DosDateTimeToFileTime/0/g' engine/public/XUnzip.cpp
@@ -122,6 +123,8 @@ jobs:
           sed -i 's/GetTimeFormatW( LOCALE_USER_DEFAULT, TIME_NOSECONDS, &st, NULL, rgwch, MAX_PATH )/GetTimeFormatEx( LOCALE_NAME_USER_DEFAULT, TIME_NOSECONDS, \&st, NULL, rgwch, MAX_PATH )/' engine/tier1/strtools.cpp
           sed -i 's/RPC_S_OK/0/g' engine/tier1/uniqueid.cpp
           sed -i '/^void CEngineClient::FlashWindow()/,/^}/ s/#ifndef USE_SDL/#if 0/' engine/engine/cdll_engine_int.cpp
+          sed -i '1i #define wsprintf uwp_wsprintf' engine/public/registry.cpp
+          sed -i '1i #include <cstdio>\n#include <cstdarg>\nstatic inline int uwp_wsprintf(char* buf, const char* fmt, ...) { va_list ap; va_start(ap, fmt); int r = vsnprintf(buf, 1024, fmt, ap); va_end(ap); return r; }' engine/public/registry.cpp
 
       - name: Baixa SDL2 (Link Certo)
         shell: pwsh
