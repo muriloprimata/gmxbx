@@ -82,11 +82,18 @@ jobs:
           sed -i '1i #include "uwp_filesystem.h"' engine/vpklib/packedstore.cpp
 
           # --- CORREÇÃO DOS ADAPTADORES DO GMOD (engine) ---
-          # Adiciona os includes que faltam no cdll_engine_gmod015.inl
-          sed -i '1i #include "GarrysMod/IGMODDataTable.h"\n#include "GarrysMod/CGMODVariant.h"' engine/engine/cdll_engine_gmod015.inl
+          # Copia os headers do GMod que faltam
+          mkdir -p engine/public/GarrysMod
+          cp -r sourcesdk-minimal/public/GarrysMod/* engine/public/GarrysMod/ 2>/dev/null || true
           
-          # Adiciona os includes que faltam no cdll_engine_gmod_client.inl
+          # Adiciona os includes que faltam
+          sed -i '1i #include "GarrysMod/IGMODDataTable.h"\n#include "GarrysMod/CGMODVariant.h"' engine/engine/cdll_engine_gmod015.inl
           sed -i '1i #include "GarrysMod/IGet.h"\n#include "GarrysMod/IMenuSystem.h"\n#include "GarrysMod/IGMHTML.h"' engine/engine/cdll_engine_gmod_client.inl
+          
+          # Corrige o include no gmod_engineclient015.h (se existir)
+          if [ -f engine/public/gmod_engineclient015.h ]; then
+            sed -i '1i #include "GarrysMod/IGMODDataTable.h"' engine/public/gmod_engineclient015.h
+          fi
 
           # Correções Tier0
           sed -i 's/VirtualAlloc(/VirtualAllocFromApp(/g' engine/tier0/memstd.cpp
