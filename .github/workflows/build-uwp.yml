@@ -5,99 +5,62 @@ jobs:
     runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
-
       - name: Baixa a engine do nillerusr
         shell: bash
         run: |
           git clone --depth 1 --recurse-submodules --shallow-submodules https://github.com/nillerusr/source-engine engine
-
       - name: Aplica o patch GMod
         shell: bash
         run: |
           if [ -n "$(find patch -type f -empty)" ]; then echo "ARQUIVO VAZIO NO PATCH:"; find patch -type f -empty; exit 1; fi
           cp -r patch/* engine/
-
       - name: Neutraliza e adiciona stubs
         shell: bash
         run: |
           # Tier0
           for f in vcrmode.cpp win32consoleio.cpp assert_dialog.cpp mem_helpers.cpp PMELib.cpp minidump.cpp stacktools.cpp; do
-            echo "#if 0" > engine/tier0/$f
-            echo "#endif" >> engine/tier0/$f
+            echo "#if 0" > engine/tier0/$f; echo "#endif" >> engine/tier0/$f
           done
-          echo "#if 0" > engine/vstdlib/processutils.cpp
-          echo "#endif" >> engine/vstdlib/processutils.cpp
-          echo "#if 0" > engine/tier1/NetAdr.cpp
-          echo "#endif" >> engine/tier1/NetAdr.cpp
-          echo "#if 0" > engine/tier2/p4helpers.cpp
-          echo "#endif" >> engine/tier2/p4helpers.cpp
-          echo "#if 0" > engine/tier2/vconfig.cpp
-          echo "#endif" >> engine/tier2/vconfig.cpp
+          echo "#if 0" > engine/vstdlib/processutils.cpp; echo "#endif" >> engine/vstdlib/processutils.cpp
+          echo "#if 0" > engine/tier1/NetAdr.cpp; echo "#endif" >> engine/tier1/NetAdr.cpp
+          echo "#if 0" > engine/tier2/p4helpers.cpp; echo "#endif" >> engine/tier2/p4helpers.cpp
+          echo "#if 0" > engine/tier2/vconfig.cpp; echo "#endif" >> engine/tier2/vconfig.cpp
           for f in engine/vtf/*.cpp engine/bitmap/*.cpp; do echo "#if 0" > "$f"; echo "#endif" >> "$f"; done
-          echo "#if 0" > engine/vgui2/vgui_controls/FileOpenDialog.cpp
-          echo "#endif" >> engine/vgui2/vgui_controls/FileOpenDialog.cpp
-          echo "#if 0" > engine/vgui2/vgui_surfacelib/Win32Font.cpp
-          echo "#endif" >> engine/vgui2/vgui_surfacelib/Win32Font.cpp
-          echo "#if 0" > engine/appframework/vguimatsysapp.cpp
-          echo "#endif" >> engine/appframework/vguimatsysapp.cpp
-          echo "#if 0" > engine/public/filesystem_init.cpp
-          echo "#endif" >> engine/public/filesystem_init.cpp
-          echo "#if 0" > engine/datamodel/clipboardmanager.cpp
-          echo "#endif" >> engine/datamodel/clipboardmanager.cpp
-          echo "#if 0" > engine/engine/cl_rcon.cpp
-          echo "#endif" >> engine/engine/cl_rcon.cpp
-          echo "#if 0" > engine/engine/audio/snd_dev_wave.cpp
-          echo "#endif" >> engine/engine/audio/snd_dev_wave.cpp
-          echo "#if 0" > engine/engine/audio/voice_record_dsound.cpp
-          echo "#endif" >> engine/engine/audio/voice_record_dsound.cpp
-          echo "#if 0" > engine/engine/audio/snd_dev_direct.cpp
-          echo "#endif" >> engine/engine/audio/snd_dev_direct.cpp
-          echo "#if 0" > engine/engine/audio/voice_mixer_controls.cpp
-          echo "#endif" >> engine/engine/audio/voice_mixer_controls.cpp
-          echo "#if 0" > engine/engine/cl_check_process.cpp
-          echo "#endif" >> engine/engine/cl_check_process.cpp
-          echo "#if 0" > engine/public/editor_sendcommand.cpp
-          echo "#endif" >> engine/public/editor_sendcommand.cpp
-          echo "#if 0" > engine/appframework/sdlmgr.cpp
-          echo "#endif" >> engine/appframework/sdlmgr.cpp
-          echo "#if 0" > engine/engine/socketcreator.cpp
-          echo "#endif" >> engine/engine/socketcreator.cpp
-          echo "#if 0" > engine/engine/sys_dll.cpp
-          echo "#endif" >> engine/engine/sys_dll.cpp
-          echo "#if 0" > engine/engine/sys_dll2.cpp
-          echo "#endif" >> engine/engine/sys_dll2.cpp
-          echo "#if 0" > engine/public/blockingudpsocket.cpp
-          echo "#endif" >> engine/public/blockingudpsocket.cpp
-          echo "#if 0" > engine/engine/net_ws.cpp
-          echo "#endif" >> engine/engine/net_ws.cpp
-          echo "#if 0" > engine/engine/net_ws_queued_packet_sender.cpp
-          echo "#endif" >> engine/engine/net_ws_queued_packet_sender.cpp
-          echo "#if 0" > engine/engine/net_ws_queued_packet_sender.h
-          echo "#endif" >> engine/engine/net_ws_queued_packet_sender.h
-          echo "#if 0" > engine/engine/sv_uploadgamestats.cpp
-          echo "#endif" >> engine/engine/sv_uploadgamestats.cpp
-          echo "#if 0" > engine/engine/sv_uploaddata.cpp
-          echo "#endif" >> engine/engine/sv_uploaddata.cpp
-          echo "#if 0" > engine/engine/host_phonehome.cpp
-          echo "#endif" >> engine/engine/host_phonehome.cpp
-          echo "#if 0" > engine/engine/sv_rcon.cpp
-          echo "#endif" >> engine/engine/sv_rcon.cpp
-          echo "#if 0" > engine/engine/sys_getmodes.cpp
-          echo "#endif" >> engine/engine/sys_getmodes.cpp
-          echo "#if 0" > engine/engine/bugreporter.cpp
-          echo "#endif" >> engine/engine/bugreporter.cpp
-          echo "#if 0" > engine/engine/sys_mainwind.cpp
-          sed -i '1i #define _heapchk() 0' engine/engine/host.cpp
-          echo "#endif" >> engine/engine/sys_mainwind.cpp
+          echo "#if 0" > engine/vgui2/vgui_controls/FileOpenDialog.cpp; echo "#endif" >> engine/vgui2/vgui_controls/FileOpenDialog.cpp
+          echo "#if 0" > engine/vgui2/vgui_surfacelib/Win32Font.cpp; echo "#endif" >> engine/vgui2/vgui_surfacelib/Win32Font.cpp
+          echo "#if 0" > engine/appframework/vguimatsysapp.cpp; echo "#endif" >> engine/appframework/vguimatsysapp.cpp
+          echo "#if 0" > engine/public/filesystem_init.cpp; echo "#endif" >> engine/public/filesystem_init.cpp
+          echo "#if 0" > engine/datamodel/clipboardmanager.cpp; echo "#endif" >> engine/datamodel/clipboardmanager.cpp
+          echo "#if 0" > engine/engine/cl_rcon.cpp; echo "#endif" >> engine/engine/cl_rcon.cpp
+          echo "#if 0" > engine/engine/audio/snd_dev_wave.cpp; echo "#endif" >> engine/engine/audio/snd_dev_wave.cpp
+          echo "#if 0" > engine/engine/audio/voice_record_dsound.cpp; echo "#endif" >> engine/engine/audio/voice_record_dsound.cpp
+          echo "#if 0" > engine/engine/audio/snd_dev_direct.cpp; echo "#endif" >> engine/engine/audio/snd_dev_direct.cpp
+          echo "#if 0" > engine/engine/audio/voice_mixer_controls.cpp; echo "#endif" >> engine/engine/audio/voice_mixer_controls.cpp
+          echo "#if 0" > engine/engine/cl_check_process.cpp; echo "#endif" >> engine/engine/cl_check_process.cpp
+          echo "#if 0" > engine/public/editor_sendcommand.cpp; echo "#endif" >> engine/public/editor_sendcommand.cpp
+          echo "#if 0" > engine/appframework/sdlmgr.cpp; echo "#endif" >> engine/appframework/sdlmgr.cpp
+          echo "#if 0" > engine/engine/socketcreator.cpp; echo "#endif" >> engine/engine/socketcreator.cpp
+          echo "#if 0" > engine/engine/sys_dll.cpp; echo "#endif" >> engine/engine/sys_dll.cpp
+          echo "#if 0" > engine/engine/sys_dll2.cpp; echo "#endif" >> engine/engine/sys_dll2.cpp
+          echo "#if 0" > engine/public/blockingudpsocket.cpp; echo "#endif" >> engine/public/blockingudpsocket.cpp
+          echo "#if 0" > engine/engine/net_ws.cpp; echo "#endif" >> engine/engine/net_ws.cpp
+          echo "#if 0" > engine/engine/net_ws_queued_packet_sender.cpp; echo "#endif" >> engine/engine/net_ws_queued_packet_sender.cpp
+          echo "#if 0" > engine/engine/net_ws_queued_packet_sender.h; echo "#endif" >> engine/engine/net_ws_queued_packet_sender.h
+          echo "#if 0" > engine/engine/sv_uploadgamestats.cpp; echo "#endif" >> engine/engine/sv_uploadgamestats.cpp
+          echo "#if 0" > engine/engine/sv_uploaddata.cpp; echo "#endif" >> engine/engine/sv_uploaddata.cpp
+          echo "#if 0" > engine/engine/host_phonehome.cpp; echo "#endif" >> engine/engine/host_phonehome.cpp
+          echo "#if 0" > engine/engine/sv_rcon.cpp; echo "#endif" >> engine/engine/sv_rcon.cpp
+          echo "#if 0" > engine/engine/sys_getmodes.cpp; echo "#endif" >> engine/engine/sys_getmodes.cpp
+          echo "#if 0" > engine/engine/bugreporter.cpp; echo "#endif" >> engine/engine/bugreporter.cpp
+          echo "#if 0" > engine/engine/sys_mainwind.cpp; echo "#endif" >> engine/engine/sys_mainwind.cpp
 
-          # CORREÇÃO: Define a classe IQueuedPacketSender no net_chan.cpp
+          # IQueuedPacketSender
           sed -i '1i class IQueuedPacketSender { public: virtual ~IQueuedPacketSender() {} virtual void QueuePacket(const void*, int, const void*, int) {} virtual bool HasQueuedPackets(bool bReliable) { return false; } };\nextern IQueuedPacketSender *g_pQueuedPackedSender;' engine/engine/net_chan.cpp
 
           # DirectX 9 headers
           find engine -name "d3dx9shape.h" -exec sh -c 'echo "#if 0" > "$1"; echo "#endif" >> "$1"' _ {} \;
 
-          # Usa o uwp_filesystem.h do patch (já copiado pelo cp -r patch/*)
-          # Garante que os includes estejam no lugar
+          # Includes do uwp_filesystem
           sed -i '1i #include "uwp_filesystem.h"' engine/vpklib/packedstore.cpp
           sed -i '1i #include "../vpklib/uwp_filesystem.h"' engine/public/XUnzip.cpp
           sed -i '1i #include "../vpklib/uwp_filesystem.h"' engine/public/XZip.cpp
@@ -107,7 +70,7 @@ jobs:
           sed -i 's/FileTimeToDosDateTime/0/g' engine/public/XZip.cpp
           sed -i 's/_tzset/0/g' engine/public/XZip.cpp
 
-          # GMOD ADAPTADORES
+          # GMod adaptadores
           sed -i '/#include "GarrysMod\/IMenuSystem.h"/d' engine/engine/cdll_engine_gmod_client.inl
           sed -i '/#include "GarrysMod\/IGMHTML.h"/d' engine/engine/cdll_engine_gmod_client.inl
           sed -i '1i #include "GarrysMod/IGet.h"\nclass IGMODDataTable;\nclass IServerAddons;\nclass IHTML;\nclass IIntroScreen;\nclass IMotionSensor;\nclass IMenuSystem;' engine/engine/cdll_engine_gmod_client.inl
@@ -116,7 +79,7 @@ jobs:
           sed -i '1i #include "GarrysMod/CGMODVariant.h"' engine/engine/cdll_engine_gmod015.inl
           sed -i '1i #include "GarrysMod/IGet.h"' engine/public/gmod_ibaseclientdll.h
 
-          # CORREÇÕES TIER0 / TIER1
+          # Correções Tier0/Tier1
           sed -i 's/VirtualAlloc(/VirtualAllocFromApp(/g' engine/tier0/memstd.cpp
           sed -i 's/TerminateThread([^)]*)/0/g' engine/public/tier0/threadtools.inl
           sed -i '1i #ifndef _AMD64_\n#define _AMD64_\n#endif' engine/public/tier0/threadtools.inl
@@ -127,20 +90,19 @@ jobs:
           sed -i '/^void CEngineClient::FlashWindow()/,/^}/ s/#ifndef USE_SDL/#if 0/' engine/engine/cdll_engine_int.cpp
           sed -i '1i #define wsprintf uwp_wsprintf' engine/public/registry.cpp
           sed -i '1i #include <cstdio>\n#include <cstdarg>\nstatic inline int uwp_wsprintf(char* buf, const char* fmt, ...) { va_list ap; va_start(ap, fmt); int r = vsnprintf(buf, 1024, fmt, ap); va_end(ap); return r; }' engine/public/registry.cpp
+          sed -i '1i #define _heapchk() 0' engine/engine/host.cpp
 
-      - name: Baixa SDL2 (Link Certo)
+      - name: Baixa SDL2
         shell: pwsh
         run: |
           Invoke-WebRequest -Uri "https://github.com/libsdl-org/SDL/releases/download/release-2.30.9/SDL2-devel-2.30.9-VC.zip" -OutFile "SDL2.zip"
           Expand-Archive -Path "SDL2.zip" -DestinationPath "SDL2"
-          
-      - name: Copia SDL2 pro projeto
+      - name: Copia SDL2
         shell: bash
         run: |
           mkdir -p engine/lib/public/SDL2
           cp -r SDL2/SDL2-2.30.9/include/* engine/lib/public/SDL2/
           cp SDL2/SDL2-2.30.9/lib/x64/*.lib engine/lib/public/
-
       - name: Configure (Com SDL ativado!)
         working-directory: engine
         shell: cmd
@@ -148,8 +110,7 @@ jobs:
           call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
           waf.bat configure -T release --prefix=out/ --check-cxx-compiler=msvc --check-c-compiler=msvc --use-sdl=1 --sdl2=..\lib\public\SDL2
           if %ERRORLEVEL% neq 0 exit /b %ERRORLEVEL%
-
-      - name: Build UWP (Com flags UWP)
+      - name: Build UWP
         working-directory: engine
         shell: cmd
         run: |
@@ -158,7 +119,6 @@ jobs:
           set LINK=/APPCONTAINER WindowsApp.lib
           waf.bat install
           if %ERRORLEVEL% neq 0 exit /b %ERRORLEVEL%
-
       - name: Logs
         if: always()
         uses: actions/upload-artifact@v4
