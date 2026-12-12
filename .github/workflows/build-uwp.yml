@@ -89,6 +89,9 @@ jobs:
           sed -i 's/GetTimeFormatW( LOCALE_USER_DEFAULT, TIME_NOSECONDS, &st, NULL, rgwch, MAX_PATH )/GetTimeFormatEx( LOCALE_NAME_USER_DEFAULT, TIME_NOSECONDS, \&st, NULL, rgwch, MAX_PATH )/' engine/tier1/strtools.cpp
           sed -i 's/RPC_S_OK/0/g' engine/tier1/uniqueid.cpp
           sed -i '/^void CEngineClient::FlashWindow()/,/^}/ s/#ifndef USE_SDL/#if 0/' engine/engine/cdll_engine_int.cpp
+          echo "#if 0" > engine/appframework/sdlmgr.cpp
+          echo "#endif" >> engine/appframework/sdlmgr.cpp
+          find engine -name "d3dx9shape.h" -exec sh -c 'echo "#if 0" > "$1"; echo "#endif" >> "$1"' _ {} \;
 
       - name: Baixa SDL2 (Link Certo)
         shell: pwsh
