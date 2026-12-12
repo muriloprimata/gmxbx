@@ -48,8 +48,7 @@ jobs:
           echo "#if 0" > engine/vgui2/vgui_controls/FileOpenDialog.cpp
           echo "#endif" >> engine/vgui2/vgui_controls/FileOpenDialog.cpp
 
-          # AppFramework (Janela Win32) - VAMOS TROCAR POR SDL2
-          # (Por enquanto, neutraliza o Win32)
+          # AppFramework (Janela Win32) - NEUTRALIZADO POR ENQUANTO
           echo "#if 0" > engine/appframework/vguimatsysapp.cpp
           echo "#endif" >> engine/appframework/vguimatsysapp.cpp
 
@@ -68,16 +67,18 @@ jobs:
           sed -i 's/GetTimeFormatW( LOCALE_USER_DEFAULT, TIME_NOSECONDS, &st, NULL, rgwch, MAX_PATH )/GetTimeFormatEx( LOCALE_NAME_USER_DEFAULT, TIME_NOSECONDS, \&st, NULL, rgwch, MAX_PATH )/' engine/tier1/strtools.cpp
           sed -i 's/RPC_S_OK/0/g' engine/tier1/uniqueid.cpp
 
-      - name: Baixa SDL2 (Xablau)
+      - name: Baixa SDL2 (Link Certo)
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri "https://github.com/libsdl-org/SDL/releases/download/release-2.30.9/SDL2-devel-2.30.9-VC.zip" -OutFile "SDL2.zip"
+          Expand-Archive -Path "SDL2.zip" -DestinationPath "SDL2"
+          
+      - name: Copia SDL2 pro projeto
         shell: bash
         run: |
-          # Baixa o SDL2 pré-compilado pro Windows (x64)
-          curl -L -o SDL2.zip https://github.com/libsdl-org/SDL/releases/download/release-2.30.0/SDL2-devel-2.30.0-VC.zip
-          unzip SDL2.zip -d SDL2
-          # Copia as libs pro projeto
-          mkdir -p engine/lib/public
-          cp -r SDL2/SDL2-2.30.0/include engine/lib/public/SDL2
-          cp SDL2/SDL2-2.30.0/lib/x64/*.lib engine/lib/public/
+          mkdir -p engine/lib/public/SDL2
+          cp -r SDL2/SDL2-2.30.9/include/* engine/lib/public/SDL2/
+          cp SDL2/SDL2-2.30.9/lib/x64/*.lib engine/lib/public/
 
       - name: Configure (Sem flags UWP)
         working-directory: engine
