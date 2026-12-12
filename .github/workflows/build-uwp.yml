@@ -84,7 +84,7 @@ jobs:
           # --- CORREÇÃO DOS ADAPTADORES DO GMOD (engine) ---
           # Copia os headers do GMod que faltam
           mkdir -p engine/public/GarrysMod
-          cp -r sourcesdk-minimal/public/GarrysMod/* engine/public/GarrysMod/ 2>/dev/null || true
+          cp -r engine/public/GarrysMod/* engine/public/GarrysMod/ 2>/dev/null || true
           
           # Adiciona os includes que faltam
           sed -i '1i #include "GarrysMod/IGMODDataTable.h"\n#include "GarrysMod/CGMODVariant.h"' engine/engine/cdll_engine_gmod015.inl
