@@ -80,6 +80,8 @@ jobs:
           echo "#if 0" > engine/engine/sv_rcon.cpp
           echo "#if 0" > engine/engine/sys_getmodes.cpp
           echo "#if 0" > engine/engine/bugreporter.cpp
+          echo "#if 0" > engine/engine/sys_mainwind.cpp
+          echo "#endif" >> engine/engine/sys_mainwind.cpp
           echo "#endif" >> engine/engine/bugreporter.cpp
           sed -i 's/DefWindowProc/0/g' engine/engine/sys_mainwind.cpp
           sed -i 's/win./0./g' engine/engine/sys_mainwind.cpp
