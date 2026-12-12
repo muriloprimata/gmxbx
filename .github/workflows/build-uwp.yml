@@ -75,6 +75,10 @@ jobs:
           echo "#if 0" > engine/engine/net_ws_queued_packet_sender.h
           echo "#if 0" > engine/engine/sv_uploadgamestats.cpp
           echo "#if 0" > engine/engine/sv_uploaddata.cpp
+          echo "#if 0" > engine/engine/host_phonehome.cpp
+          echo "#endif" >> engine/engine/host_phonehome.cpp
+          echo "#if 0" > engine/engine/sv_rcon.cpp
+          echo "#endif" >> engine/engine/sv_rcon.cpp
           echo "#endif" >> engine/engine/sv_uploaddata.cpp
           echo "#endif" >> engine/engine/sv_uploadgamestats.cpp
           echo "#endif" >> engine/engine/net_ws_queued_packet_sender.h
