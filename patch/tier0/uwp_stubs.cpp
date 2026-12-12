@@ -149,3 +149,34 @@ VCRStub_Hook_WaitForMultipleObjects
 VCR_t *g_pVCR = &g_VCR;
 class IQueuedPacketSender;
 IQueuedPacketSender *g_pQueuedPackedSender = nullptr;
+
+// --- STUBS DE REDE (para o linker) ---
+#include "netadr.h"
+bool NET_IsMultiplayer() { return false; }
+bool NET_IsDedicated() { return false; }
+double net_time = 0.0;
+int build_number() { return 0; }
+struct netadr_s net_local_adr = {};
+struct SteamInfVersionInfo_t { int dummy; };
+const SteamInfVersionInfo_t& GetSteamInfIDVersionInfo() { static SteamInfVersionInfo_t info = {0}; return info; }
+char const* netadr_s::ToString(bool) const { return ""; }
+void netadr_s::SetIP(unsigned int) {}
+void netadr_s::SetPort(unsigned short) {}
+void netadr_s::SetType(enum netadrtype_t) {}
+bool netadr_s::IsLocalhost() const { return true; }
+enum netadrtype_t netadr_s::GetType() const { return NA_LOOPBACK; }
+unsigned int netadr_s::GetIPHostByteOrder() const { return 0; }
+unsigned int netadr_s::GetIPNetworkByteOrder() const { return 0; }
+unsigned short netadr_s::GetPort() const { return 0; }
+char const* Sys_FindFirst(char const*, char*, int) { return nullptr; }
+char const* Sys_FindNext(char*, int) { return nullptr; }
+void Sys_FindClose() {}
+bool NET_StringToAdr(char const*, struct netadr_s*) { return false; }
+class INetChannel* NET_CreateNetChannel(int, struct netadr_s*, char const*, class INetChannelHandler*, bool, int) { return nullptr; }
+int NET_SendPacket(class INetChannel*, int, struct netadr_s const&, unsigned char const*, int, class bf_write*, bool) { return 0; }
+class CRConClient& RCONClient() { static CRConClient* p = nullptr; return *p; }
+class IServerGameDLL* serverGameDLL = nullptr;
+int g_iServerGameDLLVersion = 0;
+class IServerGameClients* serverGameClients = nullptr;
+class IServerGameTags* serverGameTags = nullptr;
+void Sys_SetRegKeyValue(char const*, char const*, char const*) {}
