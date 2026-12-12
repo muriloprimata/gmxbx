@@ -82,9 +82,8 @@ jobs:
           echo "#if 0" > engine/engine/bugreporter.cpp
           echo "#if 0" > engine/engine/sys_mainwind.cpp
           sed -i '1i #include "../../vpklib/uwp_filesystem.h"' engine/thirdparty/minimp3/minimp3_ex.h
-          sed -i '1i #define CreateFileW uwp_CreateFileW' engine/thirdparty/minimp3/minimp3_ex.h
+          sed -i '1i #include "../../vpklib/uwp_filesystem.h"' engine/thirdparty/minimp3/minimp3_ex.h
           echo 'static inline HANDLE uwp_CreateFileW(LPCWSTR lpFileName, DWORD dwDesiredAccess, DWORD dwShareMode, LPSECURITY_ATTRIBUTES lpSecurityAttributes, DWORD dwCreationDisposition, DWORD dwFlagsAndAttributes, HANDLE hTemplateFile) { CREATEFILE2_EXTENDED_PARAMETERS p = {0}; p.dwSize = sizeof(p); p.dwFileAttributes = dwFlagsAndAttributes; return CreateFile2(lpFileName, dwDesiredAccess, dwShareMode, dwCreationDisposition, &p); }' >> engine/vpklib/uwp_filesystem.h
-          echo '#define CreateFileW uwp_CreateFileW' >> engine/vpklib/uwp_filesystem.h
           sed -i '1i #include "../../vpklib/uwp_filesystem.h"' engine/filesystem/filesystem_stdio.cpp
           sed -i '1i #include "../vpklib/uwp_filesystem.h"' engine/thirdparty/minimp3/minimp3_ex.h
           echo "#endif" >> engine/engine/sys_mainwind.cpp
@@ -116,6 +115,11 @@ jobs:
           }
           #define CreateFile uwp_CreateFile
           #define CreateFileA uwp_CreateFile
+          #define CreateFileW uwp_CreateFileW
+          static inline HANDLE uwp_CreateFileW(LPCWSTR lpFileName, DWORD dwDesiredAccess, DWORD dwShareMode, LPSECURITY_ATTRIBUTES lpSecurityAttributes, DWORD dwCreationDisposition, DWORD dwFlagsAndAttributes, HANDLE hTemplateFile) {
+              CREATEFILE2_EXTENDED_PARAMETERS p = {0}; p.dwSize = sizeof(p); p.dwFileAttributes = dwFlagsAndAttributes;
+              return CreateFile2(lpFileName, dwDesiredAccess, dwShareMode, dwCreationDisposition, &p);
+          }
           static inline DWORD GetFileSize(HANDLE hFile, LPDWORD lpFileSizeHigh) {
               LARGE_INTEGER size; if (GetFileSizeEx(hFile, &size)) { if (lpFileSizeHigh) *lpFileSizeHigh = size.HighPart; return size.LowPart; } return INVALID_FILE_SIZE;
           }
