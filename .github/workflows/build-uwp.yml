@@ -33,7 +33,9 @@ jobs:
           echo "#endif" >> engine/tier1/NetAdr.cpp
           
           # Tier2
-          echo "#if 0" > engine/tier2/p4helpers.cpp
+          echo "#if 0" > engine/tier2/vconfig.cpp
+echo "#endif" >> engine/tier2/vconfig.cpp
+echo "#if 0" > engine/tier2/p4helpers.cpp
           echo "#endif" >> engine/tier2/p4helpers.cpp
           
           # Correções Tier0
