@@ -18,21 +18,28 @@ jobs:
       - name: Neutraliza arquivos problematicos (Xablau)
         shell: bash
         run: |
-          # Tier0 (já resolvido)
+          # Neutraliza os arquivos do tier0
           for f in vcrmode.cpp win32consoleio.cpp assert_dialog.cpp mem_helpers.cpp PMELib.cpp minidump.cpp stacktools.cpp; do
             echo "#if 0" > engine/tier0/$f
             echo "#endif" >> engine/tier0/$f
           done
           
-          # Tier1 (rede - single player nao precisa)
+          # Neutraliza o NetAdr do tier1
           echo "#if 0" > engine/tier1/NetAdr.cpp
           echo "#endif" >> engine/tier1/NetAdr.cpp
           
-          # Trocas do tier0
+          # Trocas no tier0
           sed -i 's/VirtualAlloc(/VirtualAllocFromApp(/g' engine/tier0/memstd.cpp
           sed -i 's/TerminateThread([^)]*)/0/g' engine/public/tier0/threadtools.inl
           sed -i '1i #ifndef _AMD64_\n#define _AMD64_\n#endif' engine/public/tier0/threadtools.inl
           sed -i '1i #include <memoryapi.h>\n#include <processthreadsapi.h>' engine/tier0/memstd.cpp
+          
+          # Trocas no strtools (tier1)
+          sed -i 's/GetDateFormatW( LOCALE_USER_DEFAULT, DATE_LONGDATE, &st, NULL, rgwch, MAX_PATH )/GetDateFormatEx( LOCALE_NAME_USER_DEFAULT, DATE_LONGDATE, \&st, NULL, rgwch, MAX_PATH, NULL )/' engine/tier1/strtools.cpp
+          sed -i 's/GetTimeFormatW( LOCALE_USER_DEFAULT, TIME_NOSECONDS, &st, NULL, rgwch, MAX_PATH )/GetTimeFormatEx( LOCALE_NAME_USER_DEFAULT, TIME_NOSECONDS, \&st, NULL, rgwch, MAX_PATH )/' engine/tier1/strtools.cpp
+          
+          # Adiciona o arquivo de stubs no wscript do tier0 para ser compilado
+          sed -i "s/'tslist.cpp',/'tslist.cpp',\n\t\t'uwp_stubs.cpp',/" engine/tier0/wscript
           
       - name: Configure (Sem flags UWP)
         working-directory: engine
