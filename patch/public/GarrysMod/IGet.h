@@ -6,7 +6,7 @@ namespace GarrysMod { namespace Lua
 {
 	class ILuaShared;
 	class ILuaConVars;
-}
+} }
 
 class IFileSystem;
 class IMenuSystem;
@@ -77,4 +77,3 @@ public:
 	virtual const char* BaseDir() = 0; // ToDo: Check if this is dedicated server only
 	virtual void FilterText(const char*, char*, int, ETextFilteringContext, CSteamID) = 0;
 }; // class IGet
-} } // namespace GarrysMod::Lua
