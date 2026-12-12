@@ -25,14 +25,16 @@ jobs:
           done
           
           # Vstdlib
-          echo "#if 0" > engine/tier2/p4helpers.cpp
-echo "#endif" >> engine/tier2/p4helpers.cpp
-echo "#if 0" > engine/vstdlib/processutils.cpp
+          echo "#if 0" > engine/vstdlib/processutils.cpp
           echo "#endif" >> engine/vstdlib/processutils.cpp
           
           # Tier1
           echo "#if 0" > engine/tier1/NetAdr.cpp
           echo "#endif" >> engine/tier1/NetAdr.cpp
+          
+          # Tier2
+          echo "#if 0" > engine/tier2/p4helpers.cpp
+          echo "#endif" >> engine/tier2/p4helpers.cpp
           
           # Correções Tier0
           sed -i 's/VirtualAlloc(/VirtualAllocFromApp(/g' engine/tier0/memstd.cpp
