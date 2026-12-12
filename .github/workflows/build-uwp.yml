@@ -73,6 +73,8 @@ jobs:
           echo "#if 0" > engine/engine/net_ws_queued_packet_sender.cpp
           echo "#endif" >> engine/engine/net_ws_queued_packet_sender.cpp
           echo "#if 0" > engine/engine/net_ws_queued_packet_sender.h
+          echo "#if 0" > engine/engine/sv_uploadgamestats.cpp
+          echo "#endif" >> engine/engine/sv_uploadgamestats.cpp
           echo "#endif" >> engine/engine/net_ws_queued_packet_sender.h
 
           # CORREÇÃO: Define a classe IQueuedPacketSender no net_chan.cpp
