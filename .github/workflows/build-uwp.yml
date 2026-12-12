@@ -44,6 +44,10 @@ jobs:
             echo "#endif" >> "$f"
           done
 
+          # VGUI (interface gráfica do PC)
+          echo "#if 0" > engine/vgui2/vgui_controls/FileOpenDialog.cpp
+          echo "#endif" >> engine/vgui2/vgui_controls/FileOpenDialog.cpp
+
           # Correções Tier0
           sed -i 's/VirtualAlloc(/VirtualAllocFromApp(/g' engine/tier0/memstd.cpp
           sed -i 's/TerminateThread([^)]*)/0/g' engine/public/tier0/threadtools.inl
