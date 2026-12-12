@@ -49,6 +49,8 @@ jobs:
           echo "#if 0" > engine/engine/audio/snd_dev_wave.cpp
           echo "#endif" >> engine/engine/audio/snd_dev_wave.cpp
           echo "#if 0" > engine/engine/audio/voice_record_dsound.cpp
+          echo "#if 0" > engine/engine/audio/snd_dev_direct.cpp
+          echo "#endif" >> engine/engine/audio/snd_dev_direct.cpp
           echo "#endif" >> engine/engine/audio/voice_record_dsound.cpp
           echo "#if 0" > engine/appframework/sdlmgr.cpp
           echo "#endif" >> engine/appframework/sdlmgr.cpp
