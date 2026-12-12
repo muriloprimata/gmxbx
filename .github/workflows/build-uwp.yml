@@ -56,6 +56,10 @@ jobs:
           echo "#if 0" > engine/public/filesystem_init.cpp
           echo "#endif" >> engine/public/filesystem_init.cpp
 
+          # VGUI Surfacelib (Fontes do Windows) - NEUTRALIZADO POR ENQUANTO
+          echo "#if 0" > engine/vgui2/vgui_surfacelib/Win32Font.cpp
+          echo "#endif" >> engine/vgui2/vgui_surfacelib/Win32Font.cpp
+
           # Correções Tier0
           sed -i 's/VirtualAlloc(/VirtualAllocFromApp(/g' engine/tier0/memstd.cpp
           sed -i 's/TerminateThread([^)]*)/0/g' engine/public/tier0/threadtools.inl
