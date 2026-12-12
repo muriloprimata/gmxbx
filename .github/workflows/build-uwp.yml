@@ -5,16 +5,16 @@ jobs:
     runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
-      
+
       - name: Baixa a engine do nillerusr
         shell: bash
         run: |
           git clone --depth 1 --recurse-submodules --shallow-submodules https://github.com/nillerusr/source-engine engine
-          
+
       - name: Aplica o patch GMod
         shell: bash
         run: cp -r patch/* engine/
-        
+
       - name: Neutraliza e adiciona stubs
         shell: bash
         run: |
@@ -23,32 +23,32 @@ jobs:
             echo "#if 0" > engine/tier0/$f
             echo "#endif" >> engine/tier0/$f
           done
-          
+
           # Vstdlib
           echo "#if 0" > engine/vstdlib/processutils.cpp
           echo "#endif" >> engine/vstdlib/processutils.cpp
-          
+
           # Tier1
           echo "#if 0" > engine/tier1/NetAdr.cpp
           echo "#endif" >> engine/tier1/NetAdr.cpp
-          
+
           # Tier2
           echo "#if 0" > engine/tier2/p4helpers.cpp
           echo "#endif" >> engine/tier2/p4helpers.cpp
           echo "#if 0" > engine/tier2/vconfig.cpp
           echo "#endif" >> engine/tier2/vconfig.cpp
-          
+
           # Correções Tier0
           sed -i 's/VirtualAlloc(/VirtualAllocFromApp(/g' engine/tier0/memstd.cpp
           sed -i 's/TerminateThread([^)]*)/0/g' engine/public/tier0/threadtools.inl
           sed -i '1i #ifndef _AMD64_\n#define _AMD64_\n#endif' engine/public/tier0/threadtools.inl
           sed -i '1i #include <memoryapi.h>\n#include <processthreadsapi.h>' engine/tier0/memstd.cpp
-          
+
           # Correções Tier1
           sed -i 's/GetDateFormatW( LOCALE_USER_DEFAULT, DATE_LONGDATE, &st, NULL, rgwch, MAX_PATH )/GetDateFormatEx( LOCALE_NAME_USER_DEFAULT, DATE_LONGDATE, \&st, NULL, rgwch, MAX_PATH, NULL )/' engine/tier1/strtools.cpp
           sed -i 's/GetTimeFormatW( LOCALE_USER_DEFAULT, TIME_NOSECONDS, &st, NULL, rgwch, MAX_PATH )/GetTimeFormatEx( LOCALE_NAME_USER_DEFAULT, TIME_NOSECONDS, \&st, NULL, rgwch, MAX_PATH )/' engine/tier1/strtools.cpp
           sed -i 's/RPC_S_OK/0/g' engine/tier1/uniqueid.cpp
-          
+
       - name: Configure (Sem flags UWP)
         working-directory: engine
         shell: cmd
@@ -56,7 +56,7 @@ jobs:
           call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
           waf.bat configure -T release --prefix=out/ --check-cxx-compiler=msvc --check-c-compiler=msvc
           if %ERRORLEVEL% neq 0 exit /b %ERRORLEVEL%
-          
+
       - name: Build UWP (Com flags UWP)
         working-directory: engine
         shell: cmd
@@ -66,7 +66,7 @@ jobs:
           set LINK=/APPCONTAINER WindowsApp.lib
           waf.bat install
           if %ERRORLEVEL% neq 0 exit /b %ERRORLEVEL%
-          
+
       - name: Logs
         if: always()
         uses: actions/upload-artifact@v4
