@@ -25,7 +25,9 @@ jobs:
           done
           
           # Neutraliza o NetAdr do tier1
-          echo "#if 0" > engine/tier1/NetAdr.cpp
+          echo "#if 0" > engine/vstdlib/processutils.cpp
+echo "#endif" >> engine/vstdlib/processutils.cpp
+echo "#if 0" > engine/tier1/NetAdr.cpp
           echo "#endif" >> engine/tier1/NetAdr.cpp
           
           # Trocas no tier0
