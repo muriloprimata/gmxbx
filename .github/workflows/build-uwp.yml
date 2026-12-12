@@ -76,7 +76,7 @@ jobs:
           echo "#endif" >> engine/engine/net_ws_queued_packet_sender.h
 
           # CORREÇÃO: Define a classe IQueuedPacketSender no net_chan.cpp
-          sed -i '1i class IQueuedPacketSender { public: virtual ~IQueuedPacketSender() {} virtual void QueuePacket(const void*, int, const void*, int) {} virtual bool HasQueuedPackets() { return false; } };\nextern IQueuedPacketSender *g_pQueuedPackedSender;' engine/engine/net_chan.cpp
+          sed -i '1i class IQueuedPacketSender { public: virtual ~IQueuedPacketSender() {} virtual void QueuePacket(const void*, int, const void*, int) {} virtual bool HasQueuedPackets(bool bReliable) { return false; } };\nextern IQueuedPacketSender *g_pQueuedPackedSender;' engine/engine/net_chan.cpp
 
           # DirectX 9 headers
           find engine -name "d3dx9shape.h" -exec sh -c 'echo "#if 0" > "$1"; echo "#endif" >> "$1"' _ {} \;
