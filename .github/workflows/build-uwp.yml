@@ -103,6 +103,9 @@ jobs:
           sed -i '1i #include "GarrysMod/CGMODVariant.h"' engine/engine/cdll_engine_gmod015.inl
           sed -i '1i #include "GarrysMod/IGet.h"' engine/public/gmod_ibaseclientdll.h
 
+          # Togles: conserta includes do cglmfbo
+          sed -i '1i #include "cglmtex.h"\n#include "cglmfbo.h"\n#include "glmdisplaydb.h"' engine/togles/linuxwin/cglmfbo.cpp
+
           # Correções Tier0
           sed -i 's/VirtualAlloc(/VirtualAllocFromApp(/g' engine/tier0/memstd.cpp
           sed -i 's/TerminateThread([^)]*)/0/g' engine/public/tier0/threadtools.inl
