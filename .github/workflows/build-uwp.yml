@@ -54,6 +54,7 @@ jobs:
           echo "#if 0" > engine/togles/linuxwin/glmgrbasics.cpp
           echo "#endif" >> engine/togles/linuxwin/glmgrbasics.cpp
           sed -i '/^#include "cglmtex.h"/d' engine/togles/linuxwin/cglmfbo.cpp
+          sed -i '1i #include "cglmprogram.h"' engine/togles/linuxwin/cglmprogram.cpp
 
           # VPKLIB
           cat > engine/vpklib/uwp_filesystem.h << 'HEADER_EOF'
