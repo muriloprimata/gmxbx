@@ -81,9 +81,9 @@ jobs:
           }
           #endif
           HEADER_EOF
-          sed -i '1i #include "uwp_filesystem.h"' engine/vpklib/packedstore.cpp
-          sed -i '1i #include "uwp_filesystem.h"' engine/public/XUnzip.cpp
-          sed -i '1i #include "uwp_filesystem.h"' engine/public/XZip.cpp
+          sed -i '1i #include "../vpklib/uwp_filesystem.h"' engine/vpklib/packedstore.cpp
+          sed -i '1i #include "../vpklib/uwp_filesystem.h"' engine/public/XUnzip.cpp
+          sed -i '1i #include "../vpklib/uwp_filesystem.h"' engine/public/XZip.cpp
           sed -i 's/DosDateTimeToFileTime/0/g' engine/public/XUnzip.cpp
           sed -i 's/FileTimeToDosDateTime/0/g' engine/public/XZip.cpp
           sed -i 's/_tzset/0/g' engine/public/XZip.cpp
