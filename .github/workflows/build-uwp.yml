@@ -50,15 +50,7 @@ jobs:
           echo "#endif" >> engine/engine/audio/snd_dev_wave.cpp
 
           # TOGLES (OpenGL)
-          find engine -name "d3dx9shape.h" -exec sh -c 'echo "#if 0" > "$1"; echo "#endif" >> "$1"' _ {} \;
-          echo "#if 0" > engine/togles/linuxwin/glmgrbasics.cpp
-          echo "#endif" >> engine/togles/linuxwin/glmgrbasics.cpp
-          echo "#if 0" > engine/togles/linuxwin/asanstubs.cpp
-          echo "#endif" >> engine/togles/linuxwin/asanstubs.cpp
           
-          sed -i '1i #include "cglmprogram.h"\n#include "cglmbuffer.h"' engine/togles/linuxwin/cglmprogram.cpp
-          sed -i '1i #include "cglmbuffer.h"' engine/togles/linuxwin/cglmbuffer.cpp
-          sed -i '1i #include "cglmfbo.h"\n#include "cglmtex.h"\n#include "cglmprogram.h"' engine/togles/linuxwin/cglmfbo.cpp
 
           # VPKLIB
           cat > engine/vpklib/uwp_filesystem.h << 'HEADER_EOF'
@@ -116,7 +108,7 @@ jobs:
         shell: cmd
         run: |
           call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
-          waf.bat configure -T release --prefix=out/ --check-cxx-compiler=msvc --check-c-compiler=msvc --use-sdl=1 --sdl2=..\lib\public\SDL2 --togles
+          waf.bat configure -T release --prefix=out/ --check-cxx-compiler=msvc --check-c-compiler=msvc --use-sdl=1 --sdl2=..\lib\public\SDL2 
           if %ERRORLEVEL% neq 0 exit /b %ERRORLEVEL%
 
       - name: Build UWP (Com flags UWP)
