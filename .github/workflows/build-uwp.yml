@@ -38,6 +38,12 @@ jobs:
           echo "#if 0" > engine/tier2/vconfig.cpp
           echo "#endif" >> engine/tier2/vconfig.cpp
 
+          # VTF (compressor de textura - usa DirectX 9)
+          for f in engine/vtf/*.cpp; do
+            echo "#if 0" > "$f"
+            echo "#endif" >> "$f"
+          done
+
           # Correções Tier0
           sed -i 's/VirtualAlloc(/VirtualAllocFromApp(/g' engine/tier0/memstd.cpp
           sed -i 's/TerminateThread([^)]*)/0/g' engine/public/tier0/threadtools.inl
