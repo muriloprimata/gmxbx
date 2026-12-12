@@ -62,49 +62,31 @@ jobs:
           echo "#if 0" > engine/datamodel/clipboardmanager.cpp
           echo "#endif" >> engine/datamodel/clipboardmanager.cpp
 
-          # --- ADAPTAÇÃO DO VPKLIB (Sandbox Falso) ---
+          # --- ADAPTAÇÃO DO VPKLIB ---
           cat > engine/vpklib/uwp_filesystem.h << 'HEADER_EOF'
           #ifndef UWP_FILESYSTEM_H
           #define UWP_FILESYSTEM_H
           #include <windows.h>
-          #include <string>
-          
-          // Wrapper pro CreateFile2 (que só aceita 5 argumentos)
-          static inline HANDLE uwp_CreateFile(
-              LPCSTR lpFileName,
-              DWORD dwDesiredAccess,
-              DWORD dwShareMode,
-              LPSECURITY_ATTRIBUTES lpSecurityAttributes,
-              DWORD dwCreationDisposition,
-              DWORD dwFlagsAndAttributes,
-              HANDLE hTemplateFile
-          ) {
-              CREATEFILE2_EXTENDED_PARAMETERS params = {0};
-              params.dwSize = sizeof(params);
-              params.dwFileAttributes = dwFlagsAndAttributes;
-              // Converte o caminho pra LPCWSTR (o CreateFile2 usa wide char)
-              wchar_t wFileName[MAX_PATH];
-              MultiByteToWideChar(CP_ACP, 0, lpFileName, -1, wFileName, MAX_PATH);
+          static inline HANDLE uwp_CreateFile(LPCSTR lpFileName, DWORD dwDesiredAccess, DWORD dwShareMode, LPSECURITY_ATTRIBUTES lpSecurityAttributes, DWORD dwCreationDisposition, DWORD dwFlagsAndAttributes, HANDLE hTemplateFile) {
+              CREATEFILE2_EXTENDED_PARAMETERS params = {0}; params.dwSize = sizeof(params); params.dwFileAttributes = dwFlagsAndAttributes;
+              wchar_t wFileName[MAX_PATH]; MultiByteToWideChar(CP_ACP, 0, lpFileName, -1, wFileName, MAX_PATH);
               return CreateFile2(wFileName, dwDesiredAccess, dwShareMode, dwCreationDisposition, &params);
           }
-          
-          // Redireciona o CreateFile pro wrapper
           #define CreateFile uwp_CreateFile
           #define CreateFileA uwp_CreateFile
-          
-          // Redireciona o GetFileSize (que não existe no UWP) pra um stub
           static inline DWORD GetFileSize(HANDLE hFile, LPDWORD lpFileSizeHigh) {
-              LARGE_INTEGER size;
-              if (GetFileSizeEx(hFile, &size)) {
-                  if (lpFileSizeHigh) *lpFileSizeHigh = size.HighPart;
-                  return size.LowPart;
-              }
-              return INVALID_FILE_SIZE;
+              LARGE_INTEGER size; if (GetFileSizeEx(hFile, &size)) { if (lpFileSizeHigh) *lpFileSizeHigh = size.HighPart; return size.LowPart; } return INVALID_FILE_SIZE;
           }
           #endif
           HEADER_EOF
-          
           sed -i '1i #include "uwp_filesystem.h"' engine/vpklib/packedstore.cpp
+
+          # --- CORREÇÃO DOS ADAPTADORES DO GMOD (engine) ---
+          # Adiciona os includes que faltam no cdll_engine_gmod015.inl
+          sed -i '1i #include "GarrysMod/IGMODDataTable.h"\n#include "GarrysMod/CGMODVariant.h"' engine/engine/cdll_engine_gmod015.inl
+          
+          # Adiciona os includes que faltam no cdll_engine_gmod_client.inl
+          sed -i '1i #include "GarrysMod/IGet.h"\n#include "GarrysMod/IMenuSystem.h"\n#include "GarrysMod/IGMHTML.h"' engine/engine/cdll_engine_gmod_client.inl
 
           # Correções Tier0
           sed -i 's/VirtualAlloc(/VirtualAllocFromApp(/g' engine/tier0/memstd.cpp
