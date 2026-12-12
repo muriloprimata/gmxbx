@@ -62,6 +62,10 @@ jobs:
           echo "#if 0" > engine/datamodel/clipboardmanager.cpp
           echo "#endif" >> engine/datamodel/clipboardmanager.cpp
 
+          # Engine (Rcon)
+          echo "#if 0" > engine/engine/cl_rcon.cpp
+          echo "#endif" >> engine/engine/cl_rcon.cpp
+
           # --- ADAPTAÇÃO DO VPKLIB ---
           cat > engine/vpklib/uwp_filesystem.h << 'HEADER_EOF'
           #ifndef UWP_FILESYSTEM_H
@@ -82,16 +86,12 @@ jobs:
           sed -i '1i #include "uwp_filesystem.h"' engine/vpklib/packedstore.cpp
 
           # --- CORREÇÃO DOS ADAPTADORES DO GMOD (engine) ---
-          # Remove includes quebrados
           sed -i '/#include "GarrysMod\/IMenuSystem.h"/d' engine/engine/cdll_engine_gmod_client.inl
           sed -i '/#include "GarrysMod\/IGMHTML.h"/d' engine/engine/cdll_engine_gmod_client.inl
           
-          # Força a declaração dos tipos que faltam no topo dos arquivos
           sed -i '1i class IGMODDataTable;\nclass IServerAddons;\nclass IHTML;' engine/engine/cdll_engine_gmod015.inl
           sed -i '1i class IGMODDataTable;\nclass IServerAddons;\nclass IHTML;' engine/engine/cdll_engine_gmod_client.inl
           sed -i '1i class IGMODDataTable;' engine/public/gmod_engineclient015.h
-          
-          # Adiciona o include do CGMODVariant (que já existe)
           sed -i '1i #include "GarrysMod/CGMODVariant.h"' engine/engine/cdll_engine_gmod015.inl
 
           # Correções Tier0
