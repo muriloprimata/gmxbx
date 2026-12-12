@@ -1,7 +1,6 @@
 #include "tier0/dbg.h"
 #include "tier0/platform.h"
 #include "tier0/threadtools.h"
-#include "netadr.h"  // Agora o include tá no lugar certo (a pasta public é incluída pelo waf)
 
 // Classes e funções de stack trace
 CCallStackStorage::CCallStackStorage(int (*)(void**, int, int), unsigned int) { iValidEntries = 0; }
@@ -83,17 +82,19 @@ bool NET_IsMultiplayer() { return false; }
 bool NET_IsDedicated() { return false; }
 double net_time = 0.0;
 int build_number() { return 0; }
-netadr_s net_local_adr = {};
 SteamInfVersionInfo_t GetSteamInfIDVersionInfo() { return {}; }
 char const* Sys_FindFirst(char const*, char*, int) { return nullptr; }
 char const* Sys_FindNext(char*, int) { return nullptr; }
 void Sys_FindClose() {}
-bool NET_StringToAdr(char const*, netadr_s*) { return false; }
-INetChannel* NET_CreateNetChannel(int, netadr_s*, char const*, INetChannelHandler*, bool, int) { return nullptr; }
-int NET_SendPacket(INetChannel*, int, netadr_s const&, unsigned char const*, int, bf_write*, bool) { return 0; }
 CRConClient& RCONClient() { static CRConClient* p = nullptr; return *p; }
 IServerGameDLL* serverGameDLL = nullptr;
 int g_iServerGameDLLVersion = 0;
 IServerGameClients* serverGameClients = nullptr;
 IServerGameTags* serverGameTags = nullptr;
 void Sys_SetRegKeyValue(char const*, char const*, char const*) {}
+
+// Stubs de rede sem netadr_s
+void* net_local_adr = nullptr;
+bool NET_StringToAdr(char const*, void*) { return false; }
+class INetChannel* NET_CreateNetChannel(int, void*, char const*, void*, bool, int) { return nullptr; }
+int NET_SendPacket(class INetChannel*, int, void*, unsigned char const*, int, void*, bool) { return 0; }
