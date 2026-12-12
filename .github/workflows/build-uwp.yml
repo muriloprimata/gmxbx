@@ -63,16 +63,34 @@ jobs:
           echo "#endif" >> engine/datamodel/clipboardmanager.cpp
 
           # --- ADAPTAÇÃO DO VPKLIB (Sandbox Falso) ---
-          # Cria um header de compatibilidade pra trocar CreateFile por CreateFile2
           cat > engine/vpklib/uwp_filesystem.h << 'HEADER_EOF'
           #ifndef UWP_FILESYSTEM_H
           #define UWP_FILESYSTEM_H
           #include <windows.h>
           #include <string>
           
-          // Redireciona o CreateFile pro CreateFile2 (UWP)
-          #define CreateFile CreateFile2
-          #define CreateFileA CreateFile2
+          // Wrapper pro CreateFile2 (que só aceita 5 argumentos)
+          static inline HANDLE uwp_CreateFile(
+              LPCSTR lpFileName,
+              DWORD dwDesiredAccess,
+              DWORD dwShareMode,
+              LPSECURITY_ATTRIBUTES lpSecurityAttributes,
+              DWORD dwCreationDisposition,
+              DWORD dwFlagsAndAttributes,
+              HANDLE hTemplateFile
+          ) {
+              CREATEFILE2_EXTENDED_PARAMETERS params = {0};
+              params.dwSize = sizeof(params);
+              params.dwFileAttributes = dwFlagsAndAttributes;
+              // Converte o caminho pra LPCWSTR (o CreateFile2 usa wide char)
+              wchar_t wFileName[MAX_PATH];
+              MultiByteToWideChar(CP_ACP, 0, lpFileName, -1, wFileName, MAX_PATH);
+              return CreateFile2(wFileName, dwDesiredAccess, dwShareMode, dwCreationDisposition, &params);
+          }
+          
+          // Redireciona o CreateFile pro wrapper
+          #define CreateFile uwp_CreateFile
+          #define CreateFileA uwp_CreateFile
           
           // Redireciona o GetFileSize (que não existe no UWP) pra um stub
           static inline DWORD GetFileSize(HANDLE hFile, LPDWORD lpFileSizeHigh) {
@@ -86,7 +104,6 @@ jobs:
           #endif
           HEADER_EOF
           
-          # Inclui o header no packedstore.cpp
           sed -i '1i #include "uwp_filesystem.h"' engine/vpklib/packedstore.cpp
 
           # Correções Tier0
