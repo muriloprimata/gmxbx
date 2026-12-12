@@ -51,6 +51,10 @@ jobs:
           echo "#if 0" > engine/engine/audio/voice_record_dsound.cpp
           echo "#if 0" > engine/engine/audio/snd_dev_direct.cpp
           echo "#if 0" > engine/engine/audio/voice_mixer_controls.cpp
+          echo "#if 0" > engine/engine/cl_check_process.cpp
+          echo "#endif" >> engine/engine/cl_check_process.cpp
+          echo "#if 0" > engine/public/editor_sendcommand.cpp
+          echo "#endif" >> engine/public/editor_sendcommand.cpp
           echo "#endif" >> engine/engine/audio/voice_mixer_controls.cpp
           echo "#endif" >> engine/engine/audio/snd_dev_direct.cpp
           echo "#endif" >> engine/engine/audio/voice_record_dsound.cpp
