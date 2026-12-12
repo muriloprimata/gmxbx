@@ -86,12 +86,14 @@ jobs:
           sed -i '1i #include "uwp_filesystem.h"' engine/vpklib/packedstore.cpp
 
           # --- CORREÇÃO DOS ADAPTADORES DO GMOD (engine) ---
+          # Remove includes quebrados
           sed -i '/#include "GarrysMod\/IMenuSystem.h"/d' engine/engine/cdll_engine_gmod_client.inl
           sed -i '/#include "GarrysMod\/IGMHTML.h"/d' engine/engine/cdll_engine_gmod_client.inl
           
-          sed -i '1i class IGMODDataTable;\nclass IServerAddons;\nclass IHTML;' engine/engine/cdll_engine_gmod015.inl
-          sed -i '1i class IGMODDataTable;\nclass IServerAddons;\nclass IHTML;' engine/engine/cdll_engine_gmod_client.inl
-          sed -i '1i class IGMODDataTable;' engine/public/gmod_engineclient015.h
+          # Adiciona declarações de todos os tipos que faltam (forward declarations)
+          sed -i '1i class IGMODDataTable;\nclass IServerAddons;\nclass IHTML;\nclass IIntroScreen;\nclass IMotionSensor;' engine/engine/cdll_engine_gmod015.inl
+          sed -i '1i #include "GarrysMod/IGet.h"\nclass IGMODDataTable;\nclass IServerAddons;\nclass IHTML;\nclass IIntroScreen;\nclass IMotionSensor;' engine/engine/cdll_engine_gmod_client.inl
+          sed -i '1i #include "GarrysMod/IGet.h"\nclass IGMODDataTable;' engine/public/gmod_engineclient015.h
           sed -i '1i #include "GarrysMod/CGMODVariant.h"' engine/engine/cdll_engine_gmod015.inl
 
           # Correções Tier0
