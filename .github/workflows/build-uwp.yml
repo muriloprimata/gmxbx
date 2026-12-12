@@ -63,6 +63,7 @@ jobs:
           echo "#if 0" > engine/engine/sys_dll2.cpp
           echo "#endif" >> engine/engine/sys_dll2.cpp
           echo "#if 0" > engine/public/blockingudpsocket.cpp
+          sed -i 's/wsprintf/snprintf/g' engine/public/registry.cpp
           echo "#endif" >> engine/public/blockingudpsocket.cpp
           echo "#endif" >> engine/engine/socketcreator.cpp
           echo "#endif" >> engine/public/editor_sendcommand.cpp
