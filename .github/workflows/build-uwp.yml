@@ -81,8 +81,9 @@ jobs:
           echo "#if 0" > engine/engine/sys_getmodes.cpp
           echo "#if 0" > engine/engine/bugreporter.cpp
           echo "#if 0" > engine/engine/sys_mainwind.cpp
+          echo 'static inline HANDLE uwp_CreateFileW(LPCWSTR lpFileName, DWORD dwDesiredAccess, DWORD dwShareMode, LPSECURITY_ATTRIBUTES lpSecurityAttributes, DWORD dwCreationDisposition, DWORD dwFlagsAndAttributes, HANDLE hTemplateFile) { CREATEFILE2_EXTENDED_PARAMETERS p = {0}; p.dwSize = sizeof(p); p.dwFileAttributes = dwFlagsAndAttributes; return CreateFile2(lpFileName, dwDesiredAccess, dwShareMode, dwCreationDisposition, &p); }' >> engine/vpklib/uwp_filesystem.h
+          echo '#define CreateFileW uwp_CreateFileW' >> engine/vpklib/uwp_filesystem.h
           sed -i '1i #include "../../vpklib/uwp_filesystem.h"' engine/filesystem/filesystem_stdio.cpp
-          sed -i 's/CreateFileW/uwp_CreateFile/g' engine/thirdparty/minimp3/minimp3_ex.h
           sed -i '1i #include "../vpklib/uwp_filesystem.h"' engine/thirdparty/minimp3/minimp3_ex.h
           echo "#endif" >> engine/engine/sys_mainwind.cpp
           echo "#endif" >> engine/engine/bugreporter.cpp
