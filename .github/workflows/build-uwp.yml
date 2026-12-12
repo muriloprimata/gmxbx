@@ -15,7 +15,7 @@ jobs:
         shell: bash
         run: cp -r patch/* engine/
         
-      - name: Neutraliza arquivos problematicos (Xablau)
+      - name: Neutraliza e adiciona stubs
         shell: bash
         run: |
           # Neutraliza os arquivos do tier0
@@ -38,7 +38,7 @@ jobs:
           sed -i 's/GetDateFormatW( LOCALE_USER_DEFAULT, DATE_LONGDATE, &st, NULL, rgwch, MAX_PATH )/GetDateFormatEx( LOCALE_NAME_USER_DEFAULT, DATE_LONGDATE, \&st, NULL, rgwch, MAX_PATH, NULL )/' engine/tier1/strtools.cpp
           sed -i 's/GetTimeFormatW( LOCALE_USER_DEFAULT, TIME_NOSECONDS, &st, NULL, rgwch, MAX_PATH )/GetTimeFormatEx( LOCALE_NAME_USER_DEFAULT, TIME_NOSECONDS, \&st, NULL, rgwch, MAX_PATH )/' engine/tier1/strtools.cpp
           
-          # Adiciona o arquivo de stubs no wscript do tier0 para ser compilado
+          # ADICIONA O UWP_STUBS.CPP NA LISTA DE FONTES DO TIER0!
           sed -i "s/'tslist.cpp',/'tslist.cpp',\n\t\t'uwp_stubs.cpp',/" engine/tier0/wscript
           
       - name: Configure (Sem flags UWP)
