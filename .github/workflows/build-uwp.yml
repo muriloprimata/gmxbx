@@ -62,6 +62,33 @@ jobs:
           echo "#if 0" > engine/datamodel/clipboardmanager.cpp
           echo "#endif" >> engine/datamodel/clipboardmanager.cpp
 
+          # --- ADAPTAÇÃO DO VPKLIB (Sandbox Falso) ---
+          # Cria um header de compatibilidade pra trocar CreateFile por CreateFile2
+          cat > engine/vpklib/uwp_filesystem.h << 'HEADER_EOF'
+          #ifndef UWP_FILESYSTEM_H
+          #define UWP_FILESYSTEM_H
+          #include <windows.h>
+          #include <string>
+          
+          // Redireciona o CreateFile pro CreateFile2 (UWP)
+          #define CreateFileA CreateFile2
+          #define GetFileSizeEx GetFileSizeEx // Já existe no UWP
+          
+          // Redireciona o GetFileSize (que não existe no UWP) pra um stub
+          static inline DWORD GetFileSize(HANDLE hFile, LPDWORD lpFileSizeHigh) {
+              LARGE_INTEGER size;
+              if (GetFileSizeEx(hFile, &size)) {
+                  if (lpFileSizeHigh) *lpFileSizeHigh = size.HighPart;
+                  return size.LowPart;
+              }
+              return INVALID_FILE_SIZE;
+          }
+          #endif
+          HEADER_EOF
+          
+          # Inclui o header no packedstore.cpp
+          sed -i '1i #include "uwp_filesystem.h"' engine/vpklib/packedstore.cpp
+
           # Correções Tier0
           sed -i 's/VirtualAlloc(/VirtualAllocFromApp(/g' engine/tier0/memstd.cpp
           sed -i 's/TerminateThread([^)]*)/0/g' engine/public/tier0/threadtools.inl
