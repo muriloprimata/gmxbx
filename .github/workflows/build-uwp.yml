@@ -53,8 +53,12 @@ jobs:
           find engine -name "d3dx9shape.h" -exec sh -c 'echo "#if 0" > "$1"; echo "#endif" >> "$1"' _ {} \;
           echo "#if 0" > engine/togles/linuxwin/glmgrbasics.cpp
           echo "#endif" >> engine/togles/linuxwin/glmgrbasics.cpp
+          echo "#if 0" > engine/togles/linuxwin/asanstubs.cpp
+          echo "#endif" >> engine/togles/linuxwin/asanstubs.cpp
+          
+          sed -i '1i #include "cglmprogram.h"\n#include "cglmbuffer.h"' engine/togles/linuxwin/cglmprogram.cpp
+          sed -i '1i #include "cglmbuffer.h"' engine/togles/linuxwin/cglmbuffer.cpp
           sed -i '/^#include "cglmtex.h"/d' engine/togles/linuxwin/cglmfbo.cpp
-          sed -i '1i #include "cglmprogram.h"' engine/togles/linuxwin/cglmprogram.cpp
 
           # VPKLIB
           cat > engine/vpklib/uwp_filesystem.h << 'HEADER_EOF'
