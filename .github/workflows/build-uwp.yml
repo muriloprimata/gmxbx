@@ -71,8 +71,8 @@ jobs:
           #include <string>
           
           // Redireciona o CreateFile pro CreateFile2 (UWP)
+          #define CreateFile CreateFile2
           #define CreateFileA CreateFile2
-          #define GetFileSizeEx GetFileSizeEx // Já existe no UWP
           
           // Redireciona o GetFileSize (que não existe no UWP) pra um stub
           static inline DWORD GetFileSize(HANDLE hFile, LPDWORD lpFileSizeHigh) {
