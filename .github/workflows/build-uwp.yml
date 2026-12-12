@@ -49,15 +49,15 @@ jobs:
           echo "#if 0" > engine/engine/audio/snd_dev_wave.cpp
           echo "#endif" >> engine/engine/audio/snd_dev_wave.cpp
           echo "#if 0" > engine/engine/audio/voice_record_dsound.cpp
+          echo "#endif" >> engine/engine/audio/voice_record_dsound.cpp
           echo "#if 0" > engine/engine/audio/snd_dev_direct.cpp
+          echo "#endif" >> engine/engine/audio/snd_dev_direct.cpp
           echo "#if 0" > engine/engine/audio/voice_mixer_controls.cpp
+          echo "#endif" >> engine/engine/audio/voice_mixer_controls.cpp
           echo "#if 0" > engine/engine/cl_check_process.cpp
           echo "#endif" >> engine/engine/cl_check_process.cpp
           echo "#if 0" > engine/public/editor_sendcommand.cpp
           echo "#endif" >> engine/public/editor_sendcommand.cpp
-          echo "#endif" >> engine/engine/audio/voice_mixer_controls.cpp
-          echo "#endif" >> engine/engine/audio/snd_dev_direct.cpp
-          echo "#endif" >> engine/engine/audio/voice_record_dsound.cpp
           echo "#if 0" > engine/appframework/sdlmgr.cpp
           echo "#endif" >> engine/appframework/sdlmgr.cpp
 
@@ -81,7 +81,12 @@ jobs:
           }
           #endif
           HEADER_EOF
-          sed -i '1i #include "uwp_filesystem.h"' engine/vpklib/packedstore.cpp
+          sed -i '1i #include "vpklib/uwp_filesystem.h"' engine/vpklib/packedstore.cpp
+          sed -i '1i #include "vpklib/uwp_filesystem.h"' engine/public/XUnzip.cpp
+          sed -i '1i #include "vpklib/uwp_filesystem.h"' engine/public/XZip.cpp
+          sed -i 's/DosDateTimeToFileTime/0/g' engine/public/XUnzip.cpp
+          sed -i 's/FileTimeToDosDateTime/0/g' engine/public/XZip.cpp
+          sed -i 's/_tzset/0/g' engine/public/XZip.cpp
 
           # GMOD ADAPTADORES
           sed -i '/#include "GarrysMod\/IMenuSystem.h"/d' engine/engine/cdll_engine_gmod_client.inl
