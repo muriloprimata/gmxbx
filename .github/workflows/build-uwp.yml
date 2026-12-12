@@ -13,7 +13,9 @@ jobs:
 
       - name: Aplica o patch GMod
         shell: bash
-        run: cp -r patch/* engine/
+        run: |
+          if [ -n "$(find patch -type f -empty)" ]; then echo "ARQUIVO VAZIO NO PATCH:"; find patch -type f -empty; exit 1; fi
+          cp -r patch/* engine/
 
       - name: Neutraliza e adiciona stubs
         shell: bash
@@ -106,6 +108,8 @@ jobs:
           sed -i 's/GetDateFormatW( LOCALE_USER_DEFAULT, DATE_LONGDATE, &st, NULL, rgwch, MAX_PATH )/GetDateFormatEx( LOCALE_NAME_USER_DEFAULT, DATE_LONGDATE, \&st, NULL, rgwch, MAX_PATH, NULL )/' engine/tier1/strtools.cpp
           sed -i 's/GetTimeFormatW( LOCALE_USER_DEFAULT, TIME_NOSECONDS, &st, NULL, rgwch, MAX_PATH )/GetTimeFormatEx( LOCALE_NAME_USER_DEFAULT, TIME_NOSECONDS, \&st, NULL, rgwch, MAX_PATH )/' engine/tier1/strtools.cpp
           sed -i 's/RPC_S_OK/0/g' engine/tier1/uniqueid.cpp
+          # engine: FlashWindowEx nao existe em UWP
+          sed -i '/^void CEngineClient::FlashWindow()/,/^}/ s/#ifndef USE_SDL/#if 0/' engine/engine/cdll_engine_int.cpp
 
       - name: Baixa SDL2 (Link Certo)
         shell: pwsh
