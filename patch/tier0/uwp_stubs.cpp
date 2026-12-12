@@ -147,3 +147,5 @@ VCRStub_GenericValueVerify,
 VCRStub_Hook_WaitForMultipleObjects
 };
 VCR_t *g_pVCR = &g_VCR;
+class IQueuedPacketSender;
+IQueuedPacketSender *g_pQueuedPackedSender = nullptr;
