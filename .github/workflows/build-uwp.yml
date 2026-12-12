@@ -58,7 +58,7 @@ jobs:
           
           sed -i '1i #include "cglmprogram.h"\n#include "cglmbuffer.h"' engine/togles/linuxwin/cglmprogram.cpp
           sed -i '1i #include "cglmbuffer.h"' engine/togles/linuxwin/cglmbuffer.cpp
-          sed -i '/^#include "cglmtex.h"/d' engine/togles/linuxwin/cglmfbo.cpp
+          sed -i '1i #include "cglmfbo.h"\n#include "cglmtex.h"\n#include "cglmprogram.h"' engine/togles/linuxwin/cglmfbo.cpp
 
           # VPKLIB
           cat > engine/vpklib/uwp_filesystem.h << 'HEADER_EOF'
