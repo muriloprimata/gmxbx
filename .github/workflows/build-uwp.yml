@@ -40,7 +40,6 @@ jobs:
           sed -i 's/RPC_S_OK/0/g' engine/tier1/uniqueid.cpp
           
           # CONCATENA OS STUBS NO FINAL DO TSLIST.CPP (que já é compilado)
-          cat patch/tier0/uwp_stubs.cpp >> engine/tier0/tslist.cpp
           
       - name: Configure (Sem flags UWP)
         working-directory: engine
