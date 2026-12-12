@@ -78,6 +78,8 @@ jobs:
           echo "#if 0" > engine/engine/host_phonehome.cpp
           echo "#endif" >> engine/engine/host_phonehome.cpp
           echo "#if 0" > engine/engine/sv_rcon.cpp
+          echo "#if 0" > engine/engine/sys_getmodes.cpp
+          echo "#endif" >> engine/engine/sys_getmodes.cpp
           sed -i '1i #define _heapchk() 0' engine/engine/host.cpp
           echo "#endif" >> engine/engine/sv_rcon.cpp
           echo "#endif" >> engine/engine/sv_uploaddata.cpp
