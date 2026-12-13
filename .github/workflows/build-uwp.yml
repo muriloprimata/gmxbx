@@ -91,6 +91,8 @@ jobs:
           sed -i '1i #define wsprintf uwp_wsprintf' engine/public/registry.cpp
           sed -i '1i #include <cstdio>\n#include <cstdarg>\nstatic inline int uwp_wsprintf(char* buf, const char* fmt, ...) { va_list ap; va_start(ap, fmt); int r = vsnprintf(buf, 1024, fmt, ap); va_end(ap); return r; }' engine/public/registry.cpp
           sed -i '1i #define _heapchk() 0' engine/engine/host.cpp
+          # Adiciona o uwp_net_stubs.cpp no wscript do tier0
+          sed -i "s/'uwp_stubs.cpp',/'uwp_stubs.cpp', 'uwp_net_stubs.cpp',/" engine/tier0/wscript
 
       - name: Baixa SDL2
         shell: pwsh
